@@ -31,92 +31,6 @@
   "brand": {
     "name": "Manpe"
   },
-  "theme": {
-    "mode": "dark",
-    "palette": {
-      "light": {
-        "bg": "#FFF7FA",
-        "surface": "#FFFFFF",
-        "surface2": "#FFEFF5",
-        "border": "#F3CFDD",
-        "text": "#2A0F1E",
-        "muted": "#6B4458",
-        "primary": "#D81B60",
-        "onPrimary": "#FFFFFF",
-        "primaryText": "#C2185B",
-        "secondary": "#B4442A",
-        "accent": "#7A1E4F",
-        "highlight": "#FF8A65",
-        "onHighlight": "#2A0F1E",
-        "success": "#0F7A6C",
-        "gradient": [
-          "#C2185B 0%",
-          "#D81B60 50%",
-          "#E5533D 100%"
-        ],
-        "mesh": [
-          "#FF6FA8",
-          "#FFB199",
-          "#F7A8D0"
-        ],
-        "meshOpacity": 0.22
-      },
-      "dark": {
-        "bg": "#1A0B14",
-        "surface": "#24111C",
-        "surface2": "#2E1623",
-        "border": "#3D1F2F",
-        "text": "#FCEAF2",
-        "muted": "#C9A3B6",
-        "primary": "#FF5FA2",
-        "onPrimary": "#1A0B14",
-        "primaryText": "#FF7AB3",
-        "secondary": "#FFB38A",
-        "accent": "#E879B9",
-        "highlight": "#F5C26B",
-        "onHighlight": "#1A0B14",
-        "success": "#7FE3CF",
-        "gradient": [
-          "#FF5FA2 0%",
-          "#FF7F8E 50%",
-          "#FFB38A 100%"
-        ],
-        "mesh": [
-          "#FF4F9A",
-          "#8A1F55",
-          "#FF9E7A"
-        ],
-        "meshOpacity": 0.3
-      }
-    },
-    "fonts": {
-      "heading": "Bricolage Grotesque",
-      "body": "Inter",
-      "mono": "JetBrains Mono",
-      "display": "Instrument Serif"
-    }
-  },
-  "effects": {
-    "loader": true,
-    "heroMesh": true,
-    "ambientBlobs": true,
-    "grain": true,
-    "bgGrid": true,
-    "headlineReveal": true,
-    "scrollReveal": true,
-    "skeleton": true,
-    "parallax": true,
-    "magnetic": true,
-    "cardTilt": false,
-    "cursorSpotlight": true,
-    "marquee": true,
-    "counters": true,
-    "dividers": "wave",
-    "smoothScroll": false,
-    "decor": true,
-    "footerScene": true,
-    "bichos": true
-  },
   "sections": [
     {
       "id": "hero",
@@ -124,35 +38,14 @@
       "enabled": true
     },
     {
-      "id": "highlights",
-      "type": "bento",
-      "enabled": true
-    },
-    {
-      "id": "about",
-      "type": "about",
-      "enabled": true
-    },
-    {
-      "id": "stack",
-      "type": "marquee",
+      "id": "services",
+      "type": "services",
       "enabled": true
     },
     {
       "id": "projects",
       "type": "projects",
       "enabled": true
-    },
-    {
-      "id": "experience",
-      "type": "experience",
-      "enabled": true,
-      "curveText": true
-    },
-    {
-      "id": "testimonials",
-      "type": "testimonials",
-      "enabled": false
     },
     {
       "id": "process",
@@ -175,96 +68,18 @@
       "enabled": true
     }
   ],
-  "stats": [
-    {
-      "id": "years",
-      "value": 3,
-      "suffix": "+"
-    },
-    {
-      "id": "security",
-      "value": 100,
-      "suffix": "%"
-    },
-    {
-      "id": "uptime",
-      "value": 99.9,
-      "decimals": 1,
-      "suffix": "%"
-    },
-    {
-      "id": "support",
-      "value": 24,
-      "suffix": "h"
-    }
-  ],
-  "capabilities": [
+  "services": [
     "frontend",
     "backend",
     "security"
   ],
-  "bento": {
-    "items": [
-      {
-        "ref": "stat:security",
-        "size": "xl",
-        "icon": "shield"
-      },
-      {
-        "ref": "cap:frontend",
-        "size": "md",
-        "icon": "layout"
-      },
-      {
-        "ref": "cap:backend",
-        "size": "md",
-        "icon": "server"
-      },
-      {
-        "ref": "cap:security",
-        "size": "md",
-        "icon": "lock"
-      },
-      {
-        "ref": "stat:years",
-        "size": "sm",
-        "icon": "spark"
-      },
-      {
-        "ref": "stat:uptime",
-        "size": "sm",
-        "icon": "pulse"
-      },
-      {
-        "ref": "stat:support",
-        "size": "sm",
-        "icon": "clock"
-      }
-    ]
-  },
-  "marquee": {
-    "items": [
-      "React",
-      "TypeScript",
-      "JavaScript",
-      "Java",
-      "Spring Boot",
-      "NestJS",
-      "Python",
-      "Oracle PL/SQL",
-      "Git",
-      "Docker",
-      "Google Tag Manager"
-    ]
-  },
   "process": {
     "steps": [
       "conversa",
       "prototipo",
       "desenvolvimento",
       "publicacao"
-    ],
-    "autoAdvanceMs": 7000
+    ]
   },
   "contact": {
     "email": "miguelanperibeiro@gmail.com",
@@ -277,6 +92,7 @@
     "categories": [
       {
         "id": "sites",
+        "priceKey": "sites",
         "plans": [
           {
             "id": "essencial",
@@ -298,179 +114,13 @@
             "highlight": false,
             "inherits": true
           }
-        ],
-        "compare": {
-          "groups": [
-            {
-              "id": "site",
-              "rows": [
-                {
-                  "id": "pages",
-                  "values": {
-                    "essencial": "v:singlePage",
-                    "profissional": "v:upTo5Pages",
-                    "premium": "v:multiPages",
-                    "premiumPainel": "v:multiPages"
-                  }
-                },
-                {
-                  "id": "cart",
-                  "values": {
-                    "essencial": false,
-                    "profissional": "v:cartWhatsapp",
-                    "premium": "v:cartApi",
-                    "premiumPainel": "v:cartApi"
-                  }
-                },
-                {
-                  "id": "custom",
-                  "values": {
-                    "essencial": false,
-                    "profissional": false,
-                    "premium": true,
-                    "premiumPainel": true
-                  }
-                },
-                {
-                  "id": "panel",
-                  "values": {
-                    "essencial": false,
-                    "profissional": false,
-                    "premium": false,
-                    "premiumPainel": true
-                  }
-                },
-                {
-                  "id": "catalog",
-                  "values": {
-                    "essencial": false,
-                    "profissional": false,
-                    "premium": false,
-                    "premiumPainel": true
-                  }
-                },
-                {
-                  "id": "analytics",
-                  "values": {
-                    "essencial": false,
-                    "profissional": false,
-                    "premium": false,
-                    "premiumPainel": true
-                  }
-                }
-              ]
-            },
-            {
-              "id": "domain",
-              "rows": [
-                {
-                  "id": "hosting",
-                  "values": {
-                    "essencial": true,
-                    "profissional": true,
-                    "premium": true,
-                    "premiumPainel": true
-                  }
-                },
-                {
-                  "id": "domain",
-                  "values": {
-                    "essencial": "v:subdomain",
-                    "profissional": "v:ownDomain",
-                    "premium": "v:managedDomain",
-                    "premiumPainel": "v:managedDomain"
-                  },
-                  "footnotes": [
-                    1,
-                    2
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "support",
-              "rows": [
-                {
-                  "id": "maintenance",
-                  "values": {
-                    "essencial": "v:onDemand",
-                    "profissional": "v:onDemand",
-                    "premium": "v:onDemand",
-                    "premiumPainel": "v:onDemand"
-                  }
-                },
-                {
-                  "id": "priority",
-                  "values": {
-                    "essencial": false,
-                    "profissional": false,
-                    "premium": true,
-                    "premiumPainel": true
-                  }
-                },
-                {
-                  "id": "response",
-                  "values": {
-                    "essencial": "v:h48",
-                    "profissional": "v:h24",
-                    "premium": "v:h12",
-                    "premiumPainel": "v:h12"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "terms",
-              "rows": [
-                {
-                  "id": "monthly",
-                  "values": {
-                    "essencial": "price",
-                    "profissional": "price",
-                    "premium": "price",
-                    "premiumPainel": "price"
-                  }
-                },
-                {
-                  "id": "setup",
-                  "values": {
-                    "essencial": "v:none",
-                    "profissional": "v:none",
-                    "premium": "v:none",
-                    "premiumPainel": "v:none"
-                  }
-                },
-                {
-                  "id": "lockIn",
-                  "values": {
-                    "essencial": "v:none",
-                    "profissional": "v:none",
-                    "premium": "v:none",
-                    "premiumPainel": "v:none"
-                  },
-                  "footnotes": [
-                    2
-                  ]
-                },
-                {
-                  "id": "notice",
-                  "values": {
-                    "essencial": "v:days30",
-                    "profissional": "v:days30",
-                    "premium": "v:days30",
-                    "premiumPainel": "v:days30"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        "priceKey": "sites"
+        ]
       },
       {
         "id": "systems",
+        "priceKey": "sistemas",
         "hidden": true,
-        "notice": { "cta": { "type": "whatsapp" } },
+        "notice": true,
         "plans": [
           {
             "id": "essencial",
@@ -487,209 +137,15 @@
             "highlight": false,
             "inherits": true
           }
-        ],
-        "compare": {
-          "groups": [
-            {
-              "id": "system",
-              "rows": [
-                {
-                  "id": "audit",
-                  "values": {
-                    "essencial": true,
-                    "profissional": true,
-                    "premium": true
-                  }
-                },
-                {
-                  "id": "basic",
-                  "values": {
-                    "essencial": true,
-                    "profissional": true,
-                    "premium": true
-                  }
-                },
-                {
-                  "id": "importExport",
-                  "values": {
-                    "essencial": false,
-                    "profissional": true,
-                    "premium": true
-                  }
-                },
-                {
-                  "id": "modules",
-                  "values": {
-                    "essencial": false,
-                    "profissional": true,
-                    "premium": true
-                  }
-                },
-                {
-                  "id": "notifications",
-                  "values": {
-                    "essencial": false,
-                    "profissional": true,
-                    "premium": true
-                  }
-                },
-                {
-                  "id": "messaging",
-                  "values": {
-                    "essencial": false,
-                    "profissional": true,
-                    "premium": true
-                  }
-                },
-                {
-                  "id": "apis",
-                  "values": {
-                    "essencial": false,
-                    "profissional": false,
-                    "premium": true
-                  }
-                },
-                {
-                  "id": "webhooks",
-                  "values": {
-                    "essencial": false,
-                    "profissional": false,
-                    "premium": true
-                  }
-                },
-                {
-                  "id": "staging",
-                  "values": {
-                    "essencial": false,
-                    "profissional": false,
-                    "premium": true
-                  }
-                },
-                {
-                  "id": "dashboards",
-                  "values": {
-                    "essencial": false,
-                    "profissional": false,
-                    "premium": true
-                  }
-                }
-              ]
-            },
-            {
-              "id": "domain",
-              "rows": [
-                {
-                  "id": "hosting",
-                  "values": {
-                    "essencial": true,
-                    "profissional": true,
-                    "premium": true
-                  }
-                },
-                {
-                  "id": "domain",
-                  "values": {
-                    "essencial": "v:subdomain",
-                    "profissional": "v:ownDomain",
-                    "premium": "v:managedDomain"
-                  },
-                  "footnotes": [
-                    1,
-                    2
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "support",
-              "rows": [
-                {
-                  "id": "maintenance",
-                  "values": {
-                    "essencial": "v:onDemand",
-                    "profissional": "v:onDemand",
-                    "premium": "v:onDemand"
-                  }
-                },
-                {
-                  "id": "priority",
-                  "values": {
-                    "essencial": false,
-                    "profissional": false,
-                    "premium": true
-                  }
-                },
-                {
-                  "id": "response",
-                  "values": {
-                    "essencial": "v:h48",
-                    "profissional": "v:h24",
-                    "premium": "v:h12"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "terms",
-              "rows": [
-                {
-                  "id": "monthly",
-                  "values": {
-                    "essencial": "price",
-                    "profissional": "price",
-                    "premium": "price"
-                  }
-                },
-                {
-                  "id": "setup",
-                  "values": {
-                    "essencial": "v:none",
-                    "profissional": "v:none",
-                    "premium": "v:none"
-                  }
-                },
-                {
-                  "id": "lockIn",
-                  "values": {
-                    "essencial": "v:none",
-                    "profissional": "v:none",
-                    "premium": "v:none"
-                  },
-                  "footnotes": [
-                    2
-                  ]
-                },
-                {
-                  "id": "notice",
-                  "values": {
-                    "essencial": "v:days30",
-                    "profissional": "v:days30",
-                    "premium": "v:days30"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        "priceKey": "sistemas"
+        ]
       }
     ],
-    "customBand": {
-      "mergeIntoNotice": true,
-      "cta": {
-        "type": "whatsapp"
-      }
-    },
     "trust": [
       "noSetup",
       "noLockIn",
       "yourData",
       "contract",
       "payment"
-    ],
-    "footnotes": [
-      1,
-      2
     ],
     "disclaimer": true,
     "faq": [

@@ -12,14 +12,9 @@
       "status": "internal",
       "confidential": true,
       "cover": "cover.svg",
-      "gallery": [],
       "links": {
         "demo": "",
         "repo": ""
-      },
-      "testDrive": {
-        "enabled": false,
-        "url": ""
       }
     },
     {
@@ -33,14 +28,9 @@
       "status": "completed",
       "confidential": false,
       "cover": "cover.svg",
-      "gallery": [],
       "links": {
         "demo": "",
         "repo": ""
-      },
-      "testDrive": {
-        "enabled": false,
-        "url": ""
       }
     }
   ]

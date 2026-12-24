@@ -82,7 +82,7 @@ export default function ListSelect({ options: locales, value: locale, onChange: 
         onKeyDown={onButtonKey}
       >
         <Flag code={current.flag || current.code} size={20} />
-        <span className="lsel__code mono">{buttonText ? buttonText(current) : current.label}</span>
+        <span className="lsel__code">{buttonText ? buttonText(current) : current.label}</span>
         <svg className="lsel__chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       <ul
@@ -109,7 +109,7 @@ export default function ListSelect({ options: locales, value: locale, onChange: 
           >
             <Flag code={l.flag || l.code} size={22} />
             <span className="lsel__name">{l.name}</span>
-            <span className="lsel__optcode mono">{l.label}</span>
+            <span className="lsel__optcode">{l.label}</span>
             <svg className="lsel__check" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </li>
         ))}

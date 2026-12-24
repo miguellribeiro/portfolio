@@ -143,6 +143,8 @@ export default function seoHeads() {
     transformIndexHtml: {
       order: 'post',
       handler(html, ctx) {
+        // No dev, outras páginas HTML (ex.: scripts/illustrations/render.html) passam por aqui sem o marcador.
+        if (ctx.server && !html.includes(MARK)) return html;
         const data = load();
         if (ctx.server) return render(html, codeFromUrl(data.site, ctx.originalUrl, base), data);
         template = html; // já com os <script>/<link> de assets injetados pelo Vite

@@ -1,20 +1,23 @@
 import { useI18n } from '../i18n/context.js';
-import { getChannels } from '../engine/channels.js';
-import Section from '../components/Section.jsx';
-import ChannelCard from '../components/ChannelLink.jsx';
-import { GiantWord } from '../components/Decor.jsx';
-import { useEffects } from '../engine/effects.js';
+import { EXTERNAL, getChannels } from '../engine/channels.js';
+import Illustration from '../illustrations/Illustration.jsx';
 
 export default function Contact({ id }) {
   const { t } = useI18n();
-  const { decor, footerScene } = useEffects();
-  // Com a cena do footer ligada, a palavra gigante mora nela (atrás da grama); senão, fica no rodapé do Contato.
-  const giantHere = decor && !footerScene;
   return (
-    <Section id={id} title={t('contact.title')} subtitle={t('contact.subtitle')} className={`contact${giantHere ? ' contact--giant' : ''}`} after={giantHere ? <GiantWord /> : null}>
-      <ul className="chan-grid">
-        {getChannels(t).map((ch, i) => <ChannelCard key={ch.key} ch={ch} i={i} />)}
-      </ul>
-    </Section>
+    <section id={id} className="contact">
+      <div>
+        <h2>{t('contact.headline')}</h2>
+        <p className="lead">{t('contact.subtitle')}</p>
+        <ul>
+          {getChannels(t).map((c) => (
+            <li key={c.key}>
+              <a href={c.href} {...(c.external && EXTERNAL)}><b>{t(`contact.${c.key}`)}</b><span>{c.value}</span></a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="contact__arch"><Illustration name="wave" /></div>
+    </section>
   );
 }

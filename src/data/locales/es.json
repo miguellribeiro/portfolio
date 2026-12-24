@@ -1,10 +1,8 @@
 {
   "nav": "Navegación",
+  "skip": "Saltar al contenido",
   "lang": "Idioma",
-  "theme": "Cambiar tema",
   "headerCta": "Hablemos",
-  "headerCtaAria": "Habla conmigo por WhatsApp",
-  "loader": "Cargando",
   "meta": {
     "title": "Manpe — Miguel Ribeiro | Líder Técnico y Desarrollador Full Stack",
     "description": "Portafolio de Miguel Ribeiro, Desarrollador Full Stack y Líder Técnico. Especialista en crear sistemas robustos, seguros y enfocados en la calidad."
@@ -12,72 +10,35 @@
   "hero": {
     "eyebrow": "Líder Técnico y Desarrollador Full Stack",
     "title": "Miguel Ribeiro",
-    "headline": "Software [[seguro]], escalable y centrado en la experiencia del usuario.",
-    "subtitle": "Sistemas seguros, escalables y de alto rendimiento, que unen la calidad del código con la excelencia en la experiencia del usuario.",
+    "headline": "Software seguro, escalable y centrado en la experiencia del usuario.",
+    "subtitle": "Manpe diseña, construye y mantiene sitios y sistemas a medida. Cuota mensual prepaga, sin cuota de alta y sin permanencia.",
     "ctaPrimary": "Ver proyectos",
     "ctaSecondary": "Hablemos"
   },
-  "bento": {
+  "services": {
     "title": "Diferenciales",
-    "subtitle": "Experiencia de punta a punta, con la seguridad como punto de partida."
-  },
-  "stats": {
-    "title": "En cifras",
-    "items": {
-      "years": "Años de experiencia",
-      "security": "Enfoque en seguridad",
-      "uptime": "Disponibilidad",
-      "support": "Tiempo de respuesta"
-    }
-  },
-  "about": {
-    "title": "Sobre mí",
-    "paragraphs": [
-      "Soy desarrollador Full Stack y Líder Técnico, con sólida experiencia en la gestión del ciclo completo de desarrollo de software. Mi trayectoria abarca desde la facilitación de equipos ágiles como Scrum Master hasta la arquitectura de plataformas corporativas y la elaboración de propuestas ejecutivas de gobernanza y seguridad de datos.",
-      "Trabajo con una visión de punta a punta, asegurando que la infraestructura y el back-end sean robustos mientras el front-end ofrece una experiencia de usuario fluida e intuitiva. Valoro la calidad de la entrega y aplico prácticas avanzadas como la ofuscación de código, el cifrado y los pipelines automatizados para garantizar la integridad de los sistemas.",
-      "Mi diferencial es unir la capacidad técnica con la visión estratégica. Entiendo el problema de negocio para construir plataformas a medida que no solo resuelven la necesidad actual, sino que están preparadas para escalar de forma segura en cualquier sector."
-    ]
-  },
-  "capabilities": {
-    "title": "Competencias",
+    "subtitle": "Experiencia de punta a punta, con la seguridad como punto de partida.",
     "items": {
       "frontend": {
         "name": "Front-end y UX",
-        "description": "Creación de interfaces dinámicas y responsivas, con foco en la usabilidad y el rendimiento.",
-        "descriptionShort": "Interfaces dinámicas y responsivas, enfocadas en usabilidad."
+        "description": "Creación de interfaces dinámicas y responsivas, con foco en la usabilidad y el rendimiento."
       },
       "backend": {
         "name": "Back-end y Arquitectura",
-        "description": "Desarrollo de APIs robustas, arquitectura de bases de datos y lógica de negocio escalable.",
-        "descriptionShort": "APIs robustas, bases de datos y lógica de negocio escalable."
+        "description": "Desarrollo de APIs robustas, arquitectura de bases de datos y lógica de negocio escalable."
       },
       "security": {
         "name": "Seguridad y Liderazgo Técnico",
-        "description": "Gobernanza de datos, cifrado de extremo a extremo, metodologías ágiles (Scrum) y gestión de equipos de desarrollo.",
-        "descriptionShort": "Gobernanza de datos, cifrado, Scrum y gestión de equipos."
+        "description": "Gobernanza de datos, cifrado de extremo a extremo, metodologías ágiles (Scrum) y gestión de equipos de desarrollo."
       }
     }
-  },
-  "marquee": {
-    "title": "Tecnologías con las que trabajo"
   },
   "projects": {
     "title": "Proyectos",
     "subtitle": "Una selección de trabajos — los detalles sensibles se preservan por confidencialidad.",
-    "hint": "Desplázate para explorar",
     "demo": "Demo",
     "repo": "Código",
-    "testDrive": "Test Drive",
-    "soon": "Próximamente",
-    "gallery": "Abrir galería",
-    "close": "Cerrar",
-    "prev": "Anterior",
-    "next": "Siguiente",
     "confidential": "Confidencial",
-    "deck": {
-      "counter": "{n} de {total}",
-      "open": "Ver detalles"
-    },
     "status": {
       "production": "En producción",
       "in-progress": "En desarrollo",
@@ -100,84 +61,40 @@
         "description": "Sistema gestionado con metodología Scrum, enfocado en entregas de alto valor y flujo continuo.",
         "alt": "Portada ilustrativa de Bankup: tablero de sprint con flujo de entregas"
       }
-    },
-    "end": {
-      "title": "Tu proyecto aquí",
-      "text": "¿Tienes una idea o un proceso que merece convertirse en software? Hablemos de tu próximo proyecto.",
-      "cta": "Iniciar conversación",
-      "message": "¡Hola, Miguel! Vi tus proyectos en el sitio de Manpe y me gustaría hablar sobre el mío."
     }
-  },
-  "experience": {
-    "title": "Experiencia",
-    "items": [
-      {
-        "period": "2023 — Actualidad",
-        "role": "Líder Técnico y Desarrollador Full Stack",
-        "org": "Hermanos TI",
-        "description": "Responsable de liderar el equipo de desarrollo, diseñar la arquitectura de plataformas internas de gestión e implementar mejoras de infraestructura, gobernanza de datos y cifrado."
-      },
-      {
-        "period": "Abr/2025 — Dic/2025",
-        "role": "Scrum Master",
-        "org": "Proyecto Bankup",
-        "description": "Facilitación de ceremonias ágiles y gestión del flujo de entregas, garantizando la alineación técnica, la eliminación de impedimentos y la calidad en el ciclo de vida del software."
-      }
-    ]
-  },
-  "testimonials": {
-    "title": "Testimonios",
-    "items": []
   },
   "process": {
     "title": "Cómo funciona",
     "subtitle": "Un proceso simple y transparente, desde el primer contacto hasta la evolución continua.",
-    "labels": {
-      "happens": "Qué sucede",
-      "receive": "Qué recibes",
-      "do": "Qué haces",
-      "step": "Etapa",
-      "pause": "Pausar avance automático",
-      "play": "Reanudar avance automático"
-    },
+    "receive": "Qué recibes",
     "steps": {
       "conversa": {
         "title": "Conversación",
-        "short": "Entendemos tu negocio",
         "happens": "Conversamos por WhatsApp (o por llamada) para entender tu negocio, tus objetivos y lo que necesitas resolver.",
-        "receive": "Un resumen de la conversación y el plan recomendado para tu caso, con alcance claro y cuota mensual definida.",
-        "do": "Contarnos sobre tu negocio, tus clientes y lo que esperas del proyecto."
+        "receive": "Un resumen de la conversación y el plan recomendado para tu caso, con alcance claro y cuota mensual definida."
       },
       "prototipo": {
         "title": "Prototipo",
-        "short": "Lo ves antes de construirlo",
         "happens": "Diseñamos el layout y los principales flujos de navegación para que visualices el resultado antes del desarrollo.",
-        "receive": "Un prototipo navegable para revisar, comentar y aprobar.",
-        "do": "Evaluar el prototipo, enviar ajustes y aprobar la dirección."
+        "receive": "Un prototipo navegable para revisar, comentar y aprobar."
       },
       "desenvolvimento": {
         "title": "Desarrollo",
-        "short": "Construcción con seguridad y calidad",
         "happens": "Construimos la solución con buenas prácticas de seguridad, código revisado y pruebas, con seguimiento en cada etapa.",
-        "receive": "Actualizaciones frecuentes del avance y acceso a una versión de pruebas.",
-        "do": "Seguir las entregas, enviar textos, imágenes e información y validar las funcionalidades."
+        "receive": "Actualizaciones frecuentes del avance y acceso a una versión de pruebas."
       },
       "publicacao": {
         "title": "Publicación y evolución",
-        "short": "En línea y siempre evolucionando",
         "happens": "Publicamos el proyecto, configuramos el dominio y la monitorización y seguimos con el mantenimiento continuo.",
-        "receive": "Tu sitio o sistema en línea, monitorizado y con soporte según tu plan.",
-        "do": "Usarlo, difundirlo y contarnos qué se puede mejorar — las mejoras entran en el ciclo de mantenimiento."
+        "receive": "Tu sitio o sistema en línea, monitorizado y con soporte según tu plan."
       }
     }
   },
   "plans": {
     "title": "Planes",
-    "subtitle": "Cuotas mensuales prepagas, sin cuota de alta y sin permanencia. Elige el tipo de proyecto:",
-    "subtitleSingle": "Cuotas mensuales prepagas, sin cuota de alta y sin permanencia.",
-    "categoryLabel": "Tipo de proyecto",
+    "subtitle": "Cuotas mensuales prepagas, sin cuota de alta y sin permanencia.",
+    "included": "Qué incluye",
     "period": "/mes",
-    "priceNote": "Sin cuota de alta · prepago",
     "highlight": "Recomendado",
     "everything": "Todo lo anterior +",
     "currencyNote": "Valores en {currency}. Pago con tarjeta internacional o Pix/boleto (Brasil).",
@@ -188,19 +105,6 @@
       "yourData": "Tus datos son tuyos",
       "contract": "Contrato + recibo",
       "payment": "Pix, boleto o tarjeta"
-    },
-    "compareToggle": "Comparar todo",
-    "compareHide": "Ocultar comparación",
-    "compareTitle": "Comparativa completa",
-    "feature": "Recurso",
-    "choose": "Elegir",
-    "yes": "Incluido",
-    "no": "No incluido",
-    "custom": {
-      "title": "A Medida",
-      "text": "Para alcances complejos, integraciones críticas o necesidades específicas.",
-      "cta": "Agendar una conversación",
-      "message": "¡Hola, Miguel! Me gustaría agendar una conversación sobre un proyecto A Medida."
     },
     "categories": {
       "sites": {
@@ -298,135 +202,6 @@
         }
       }
     },
-    "groups": {
-      "site": "Sitio",
-      "system": "Sistema",
-      "domain": "Dominio y hosting",
-      "support": "Soporte",
-      "terms": "Condiciones"
-    },
-    "rows": {
-      "pages": {
-        "label": "Páginas",
-        "tip": "Cantidad de páginas del sitio. Las múltiples páginas pasan por un análisis de alcance."
-      },
-      "cart": {
-        "label": "Carrito y pedidos",
-        "tip": "Pedidos enviados por WhatsApp o integrados con una API externa de carrito."
-      },
-      "custom": {
-        "label": "Recursos personalizados",
-        "tip": "Funcionalidades creadas a medida para tu negocio."
-      },
-      "panel": {
-        "label": "Panel de gestión con inicio de sesión seguro",
-        "tip": "Área administrativa protegida para que actualices el sitio tú mismo."
-      },
-      "catalog": {
-        "label": "Registro de productos y galería",
-        "tip": "Gestiona productos, fotos y galería desde el panel."
-      },
-      "analytics": {
-        "label": "Estadísticas de visitas y del carrito",
-        "tip": "Sigue las visitas y el uso del carrito desde el panel."
-      },
-      "audit": {
-        "label": "Auditoría, seguridad y gestión de usuarios",
-        "tip": "Registro de acciones, control de acceso y perfiles de usuario."
-      },
-      "basic": {
-        "label": "Funcionalidades básicas",
-        "tip": "Registros, consultas y flujos esenciales del sistema."
-      },
-      "importExport": {
-        "label": "Importaciones y exportaciones",
-        "tip": "Entrada y salida de datos en hojas de cálculo y otros formatos."
-      },
-      "modules": {
-        "label": "Módulos personalizados",
-        "tip": "Módulos desarrollados para los procesos específicos de tu operación."
-      },
-      "notifications": {
-        "label": "Sistema de notificaciones",
-        "tip": "Avisos en el sistema y por correo sobre eventos importantes."
-      },
-      "messaging": {
-        "label": "Mensajería",
-        "tip": "Colas de mensajes para procesar tareas de forma fiable."
-      },
-      "apis": {
-        "label": "APIs dedicadas",
-        "tip": "APIs exclusivas para integrar el sistema con otras aplicaciones."
-      },
-      "webhooks": {
-        "label": "Integración de webhooks",
-        "tip": "Recibe y envía eventos en tiempo real a servicios externos."
-      },
-      "staging": {
-        "label": "Entorno de staging",
-        "tip": "Copia del sistema para probar novedades antes de publicarlas."
-      },
-      "dashboards": {
-        "label": "Dashboards personalizados",
-        "tip": "Paneles con los indicadores que importan para tu negocio."
-      },
-      "hosting": {
-        "label": "Hosting",
-        "tip": "Servidor, certificado SSL y publicación incluidos."
-      },
-      "domain": {
-        "label": "Dominio",
-        "tip": "Dirección del sitio o sistema en internet."
-      },
-      "maintenance": {
-        "label": "Mantenimiento",
-        "tip": "Ajustes y correcciones bajo demanda, incluidos en la cuota."
-      },
-      "priority": {
-        "label": "Prioridad en los cambios",
-        "tip": "Tus solicitudes pasan al frente de la cola."
-      },
-      "response": {
-        "label": "Tiempo de respuesta",
-        "tip": "Plazo máximo para la primera respuesta a tus solicitudes."
-      },
-      "monthly": {
-        "label": "Cuota mensual",
-        "tip": "Valor mensual prepago, cobrado al inicio de cada ciclo."
-      },
-      "setup": {
-        "label": "Cuota de alta",
-        "tip": "Valor cobrado para iniciar el proyecto."
-      },
-      "lockIn": {
-        "label": "Permanencia",
-        "tip": "Tiempo mínimo de permanencia en el plan."
-      },
-      "notice": {
-        "label": "Aviso de reajuste",
-        "tip": "Antelación mínima para comunicar cambios en el valor."
-      }
-    },
-    "values": {
-      "singlePage": "Página única",
-      "upTo5Pages": "Hasta 5",
-      "multiPages": "Múltiples",
-      "cartWhatsapp": "Por WhatsApp",
-      "cartApi": "API externa",
-      "subdomain": "Subdominio Manpe",
-      "ownDomain": "Tu dominio",
-      "managedDomain": "Registro y gestión incluidos",
-      "onDemand": "Bajo demanda",
-      "h48": "Hasta 48 h",
-      "h24": "Hasta 24 h",
-      "h12": "Hasta 12 h",
-      "none": "Ninguna",
-      "days30": "30 días"
-    },
-    "footnotes": {
-      "1": "Subdominio Manpe con el formato tunegocio.manpestudio.com.br, incluido sin costo adicional. Para usar un dominio propio, elige el plan Profesional o superior.",
-      "2": "{domainClause} Manpe actúa como contacto técnico del dominio (en Brasil, ante Registro.br) y se ocupa de la renovación anual y de la configuración del DNS."
-    },
     "disclaimer": "Las funcionalidades extra, integraciones complejas o herramientas de terceros pasarán por un análisis de alcance (Discovery) y podrán sumar un adicional a la cuota mensual. Las herramientas de pago solicitadas por el cliente pueden ser contratadas y gestionadas directamente por él o gestionadas por Manpe, con el correspondiente aumento en la cuota.",
     "faqTitle": "Preguntas frecuentes",
     "faq": {
@@ -481,23 +256,12 @@
   },
   "contact": {
     "title": "Contacto",
+    "headline": "Cuéntame qué necesita resolver tu negocio.",
     "subtitle": "Elige el canal que prefieras — respondo rápido.",
     "email": "Correo",
     "whatsapp": "WhatsApp",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "hint": {
-      "email": "Para propuestas y detalles",
-      "whatsapp": "Respuesta más rápida",
-      "github": "Código y proyectos",
-      "linkedin": "Trayectoria profesional"
-    },
-    "copy": "Copiar",
-    "copied": "¡Copiado!",
-    "opening": "Abriendo {channel}…",
-    "openNow": "Abrir ahora",
-    "cancel": "Cancelar",
-    "preparing": "Preparando la conversación",
     "whatsappText": "¡Hola, Miguel! Vi el sitio de Manpe y me gustaría hablar sobre un proyecto.",
     "emailSubject": "Contacto desde el portafolio — Manpe",
     "planMessage": "¡Hola, Miguel! Me interesa el plan {category} — {plan} ({price}/mes). ¿Podemos hablar?"

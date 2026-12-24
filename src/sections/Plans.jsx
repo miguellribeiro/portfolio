@@ -1,165 +1,95 @@
-import { useState } from 'react';
 import { useI18n } from '../i18n/context.js';
 import { site } from '../engine/content.js';
-import { useChannel } from '../engine/channels.js';
-import Section from '../components/Section.jsx';
-import Segmented from '../components/Segmented.jsx';
-import Check from '../components/Check.jsx';
-import PlansCompare from '../components/PlansCompare.jsx';
-import Breakable from '../components/Breakable.jsx';
-import { useCardFx } from '../hooks/useCardFx.js';
-import { useMagnetic } from '../hooks/useMagnetic.js';
-import { ctaProps, usePlanCta } from '../hooks/usePlanCta.js';
-import RegionSelect from '../components/RegionSelect.jsx';
+import { EXTERNAL, whatsappHref } from '../engine/channels.js';
 import { regionPrice, useRegion, withDomainFee } from '../engine/region.js';
+import Breakable from '../components/Breakable.jsx';
+import RegionSelect from '../components/RegionSelect.jsx';
+import Illustration from '../illustrations/Illustration.jsx';
 
-const cfg = () => site.plansConfig || {};
+const { categories, trust, faq, disclaimer } = site.plansConfig;
 
-function PlanCard({ cat, p, i }) {
+/** Um prédio da rua: a ilustração cresce com a posição do plano (plan-1 a plan-4). */
+function Plan({ cat, plan, i }) {
   const { t } = useI18n();
   const [region] = useRegion();
-  const fx = useCardFx();
-  const magnetic = useMagnetic();
-  const cta = usePlanCta();
-  const text = t(`plans.categories.${cat.id}.plans.${p.id}`);
-  const price = regionPrice(region, cat, p);
-  const hid = `plan-${cat.id}-${p.id}`;
+  const { name, audience, features } = t(`plans.categories.${cat.id}.plans.${plan.id}`);
+  const price = regionPrice(region, cat, plan)?.text;
+  const message = t('contact.planMessage')
+    .replace('{category}', t(`plans.categories.${cat.id}.label`))
+    .replace('{plan}', name)
+    .replace('{price}', price);
   return (
-    <article
-      className={`card plan reveal ${p.highlight ? 'plan--highlight' : ''} ${fx.className}`}
-      style={{ '--i': i }}
-      onPointerMove={fx.onPointerMove}
-      onPointerLeave={fx.onPointerLeave}
-      aria-labelledby={hid}
-    >
-      {p.highlight && <span className="badge badge--grad mono">{t('plans.highlight')}</span>}
-      <h3 id={hid}>{text.name}</h3>
-      <p className="plan__audience">{text.audience}</p>
-      <div className="plan__price">
-        {price && (
-          <>
-            <span className="plan__amount mono">{price.text}</span>
-            <span className="plan__period">{t('plans.period')}</span>
-          </>
-        )}
+    <li className={plan.highlight ? 'plan plan--highlight' : 'plan'}>
+      <Illustration name={`plan-${i + 1}`} />
+      <div className="plan__sign">
+        <h3>{name}</h3>
+        {plan.highlight && <p className="plan__badge">{t('plans.highlight')}</p>}
+        <p className="plan__price"><b>{price}</b>{t('plans.period')}</p>
+        <p className="plan__audience">{audience}</p>
+        <details className="plan__features">
+          <summary>{t('plans.included')}</summary>
+          <ul>
+            {plan.inherits && <li>{t('plans.everything')}</li>}
+            {features.map((f) => <li key={f}><Breakable text={f} /></li>)}
+          </ul>
+        </details>
+        <a className="btn" href={whatsappHref(message)} aria-label={`${t('plans.cta')}: ${name}`} {...EXTERNAL}>{t('plans.cta')}</a>
       </div>
-      <p className="plan__note mono">{t('plans.priceNote')}</p>
-      {p.inherits && <p className="plan__inherits mono">{t('plans.everything')}</p>}
-      <ul className="plan__features">
-        {text.features.map((f) => <li key={f}><Check /><span><Breakable text={f} /></span></li>)}
-      </ul>
-      <a className={`btn ${p.highlight ? 'btn--highlight' : 'btn--ghost'}`} {...cta(cat, p)} {...magnetic}>
-        {t('plans.cta')} <span className="btn__arrow" aria-hidden="true">→</span>
-      </a>
-    </article>
-  );
-}
-
-function CustomBand() {
-  const { t } = useI18n();
-  const { launch } = useChannel();
-  const magnetic = useMagnetic();
-  const c = cfg().customBand;
-  if (!c) return null;
-  return (
-    <div className="custom-band reveal">
-      <div>
-        <h3>{t('plans.custom.title')}</h3>
-        <p className="muted">{t('plans.custom.text')}</p>
-      </div>
-      <a className="btn btn--primary" {...ctaProps(c.cta, t('plans.custom.message'), `${t('contact.emailSubject')} — ${t('plans.custom.title')}`, launch)} {...magnetic}>
-        {t('plans.custom.cta')} <span className="btn__arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-  );
-}
-
-/**
- * Aviso no lugar de uma categoria oculta (site.json → categories[].hidden + notice).
- * Textos em plans.categories.<id>.notice.{title,text,cta,message}.
- */
-function HiddenNotice({ cat }) {
-  const { t } = useI18n();
-  const { launch } = useChannel();
-  const magnetic = useMagnetic();
-  const k = `plans.categories.${cat.id}.notice`;
-  const hid = `notice-${cat.id}`;
-  return (
-    <aside className="plan-notice reveal" aria-labelledby={hid}>
-      <div>
-        <h3 id={hid}>{t(`${k}.title`)}</h3>
-        <p className="muted">{t(`${k}.text`)}</p>
-      </div>
-      <a className="btn btn--ghost" {...ctaProps(cat.notice.cta, t(`${k}.message`), `${t('contact.emailSubject')} — ${t(`${k}.title`)}`, launch)} {...magnetic}>
-        {t(`${k}.cta`)} <span className="btn__arrow" aria-hidden="true">→</span>
-      </a>
-    </aside>
+    </li>
   );
 }
 
 export default function Plans({ id }) {
   const { t } = useI18n();
   const [region] = useRegion();
-  const c = cfg();
-  const all = c.categories || [];
-  // hidden: true tira a categoria da página (abas, grade, comparativo) sem apagar os dados.
-  const cats = all.filter((x) => !x.hidden);
-  const notices = all.filter((x) => x.hidden && x.notice);
-  const [catId, setCatId] = useState(cats[0]?.id);
-  const cat = cats.find((x) => x.id === catId) || cats[0];
-  if (!cat) return null;
-  const notes = (c.footnotes || []).map(String);
-
   return (
-    <Section id={id} title={t('plans.title')} subtitle={t(cats.length > 1 ? 'plans.subtitle' : 'plans.subtitleSingle')} className="plans-section">
-      <div className="plans__bar reveal">
-        {cats.length > 1 && (
-          <Segmented
-            id="plan-cat"
-            label={t('plans.categoryLabel')}
-            value={cat.id}
-            onChange={setCatId}
-            className="plans__tabs"
-            options={cats.map((x) => ({ value: x.id, label: t(`plans.categories.${x.id}.label`) }))}
-          />
-        )}
+    <section id={id} className="plans">
+      <div className="plans__head">
+        <div>
+          <h2>{t('plans.title')}</h2>
+          <p className="lead">{t('plans.subtitle')}</p>
+        </div>
         <div className="plans__region">
           <RegionSelect />
-          {region && region.currency !== 'BRL' && <p className="plans__note mono">{t('plans.currencyNote').replace('{currency}', region.currency)}</p>}
+          {region.currency !== 'BRL' && <p>{t('plans.currencyNote').replace('{currency}', region.currency)}</p>}
         </div>
       </div>
 
-      <div key={`grid-${cat.id}`} className={`plans-grid plans-grid--${cat.plans.length}`} style={{ '--n': cat.plans.length }}>
-        {cat.plans.map((p, i) => <PlanCard key={p.id} cat={cat} p={p} i={i} />)}
-      </div>
-
-      {notices.map((x) => <HiddenNotice key={x.id} cat={x} />)}
-
-      {!(c.customBand?.mergeIntoNotice && notices.length) && <CustomBand />}
-
-      {c.trust?.length > 0 && (
-        <ul className="trust reveal" aria-label={t('plans.trustLabel')}>
-          {c.trust.map((k) => <li key={k}><Check />{t(`plans.trust.${k}`)}</li>)}
+      {/* hidden: true tira a categoria da rua sem apagar planos e preços; com notice, um convite entra no lugar. */}
+      {categories.filter((c) => !c.hidden).map((cat) => (
+        <ul key={cat.id} className="plans__street" aria-label={t(`plans.categories.${cat.id}.label`)}>
+          {cat.plans.map((p, i) => <Plan key={p.id} cat={cat} plan={p} i={i} />)}
         </ul>
-      )}
-
-      {cat.compare?.groups?.length > 0 && <PlansCompare key={`cmp-${cat.id}`} cat={cat} notes={notes} />}
-
-      {c.disclaimer && <p className="plans__disclaimer small">{t('plans.disclaimer')}</p>}
-
-      {c.faq?.length > 0 && (
-        <div className="faq">
-          <h3 className="faq__title">{t('plans.faqTitle')}</h3>
-          <div className="faq__list">
-            {c.faq.map((k, i) => (
-              <details key={k} className="faq__item reveal" style={{ '--i': i % 4 }}>
-                <summary>{t(`plans.faq.${k}.q`)}<span className="faq__icon" aria-hidden="true" /></summary>
-                <p><Breakable text={withDomainFee(t(`plans.faq.${k}.a`), region, t)} /></p>
-              </details>
-            ))}
+      ))}
+      {categories.filter((c) => c.hidden && c.notice).map((c) => {
+        const notice = t(`plans.categories.${c.id}.notice`);
+        return (
+          <div key={c.id} className="plans__notice">
+            <h3>{notice.title}</h3>
+            <p>{notice.text}</p>
+            <a className="btn btn--outline" href={whatsappHref(notice.message)} {...EXTERNAL}>{notice.cta}</a>
           </div>
+        );
+      })}
+
+      <ul className="plans__trust" aria-label={t('plans.trustLabel')}>
+        {trust.map((k) => <li key={k}>{t(`plans.trust.${k}`)}</li>)}
+      </ul>
+
+      <div className="faq">
+        <div>
+          <h3>{t('plans.faqTitle')}</h3>
+          {disclaimer && <p className="faq__disclaimer">{t('plans.disclaimer')}</p>}
         </div>
-      )}
-    </Section>
+        <div>
+          {faq.map((k) => (
+            <details key={k}>
+              <summary>{t(`plans.faq.${k}.q`)}</summary>
+              <p>{withDomainFee(t(`plans.faq.${k}.a`), region, t)}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

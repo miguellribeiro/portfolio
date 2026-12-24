@@ -1,0 +1,78 @@
+/* Tokens visuais do site: paleta, véus, escalas e enquadramento das ilustrações.
+   Fonte única: styles.css só consome estas variáveis. Os cortes de tela (900 e 1280px) também aparecem em
+   styles.css, em src/engine/breakpoints.js e no preload do hero em index.html. */
+:root {
+  color-scheme: light;
+
+  /* Paleta */
+  --pink: #FFC4D6;
+  --pink-light: #FFE1EA;
+  --wine: #3B1023;
+  --amber: #FFB81C;
+  --white: #FFFFFF;
+
+  /* Véus: transições de fundo que passam por trás das ilustrações */
+  --veil-plans: linear-gradient(var(--pink), var(--pink-light) 45%);
+  --veil-contact: linear-gradient(var(--pink-light), var(--pink));
+  --veil-stage: linear-gradient(var(--pink) 88%, transparent);
+  --shadow-pop: 0 20px 44px -18px rgb(59 16 35 / .5);
+  --line: rgb(59 16 35 / .22);
+
+  /* Tipografia */
+  --font: 'Albert Sans Variable', 'Albert Fallback', 'Albert Fallback Roboto', system-ui, sans-serif;
+  --text: 18px;
+  --text-small: 16px;
+  --text-lead: clamp(18px, 1.35vw, 21px);
+  --text-h1: clamp(38px, 4.5vw, 78px);
+  --text-h2: clamp(34px, 4vw, 64px);
+  --text-h3: clamp(23px, 1.9vw, 30px);
+  --text-step: clamp(27px, 2.5vw, 40px);
+  --text-price: clamp(30px, 2.7vw, 42px);
+  --text-closing: clamp(38px, 5.2vw, 84px);
+
+  /* Medidas */
+  --page: 1680px;
+  --gutter: clamp(20px, 5vw, 88px);
+  --edge: max(var(--gutter), (100vw - var(--page)) / 2 + var(--gutter));
+  --header-h: 80px;
+  --radius-btn: 26px;
+  --radius-sign: 60px;
+  --bar: 12px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Ilustrações: largura e deslocamento dentro da coluna de cada seção */
+  --art-hero-w: 122%;
+  --art-hero-x: -8%;
+  --art-stage-top: 88px;
+  --art-stage-h: min(calc(100svh - 110px), 760px);
+  --art-stage-w: 108%;
+  --art-stage-y: -8%;
+  --art-plan-w: 124%;
+  --art-plan-margin: 0 -12% -7%;
+  --art-wave-w: 210%;
+  --art-wave-x: -56%;
+  --art-wave-y: 9%;
+}
+
+@media (max-width: 1280px) {
+  :root {
+    --art-hero-w: 104%;
+    --art-hero-x: 5%;
+    --art-plan-w: 86%;
+    --art-plan-margin: 0 0 -4%;
+    --radius-sign: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --text: 17px;
+    --header-h: 68px;
+    --art-hero-w: 100%;
+    --art-hero-x: 0;
+    --art-stage-top: 68px;
+    --art-stage-h: max(40svh, 270px);
+    --art-plan-w: 190px;
+    --art-plan-margin: 0 -20px;
+  }
+}

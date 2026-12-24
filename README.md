@@ -1,12 +1,8 @@
-# Manpe — Portfólio de Miguel Ribeiro (PT/ES/EN)
+# Manpe — site de Miguel Ribeiro (PT/ES/EN)
 
-Portfólio profissional em **Vite + React**, com renderização **orientada a dados**: todo o conteúdo
-(textos, projetos, planos, ordem das seções, tema) vive em arquivos JSON. Adicionar, remover,
+Landing page em **Vite + React**, com renderização **orientada a dados**: todo o conteúdo
+(textos, projetos, planos, ordem das seções) vive em arquivos JSON. Adicionar, remover,
 traduzir ou reordenar conteúdo **não exige mexer em componentes**.
-
-> **v2 (MVP)**: conteúdo real da marca **Manpe** (Miguel Ribeiro — Líder Técnico & Desenvolvedor Full Stack),
-> bento de diferenciais, projetos em trilho horizontal, "Como funciona", planos mensais por região e
-> seletor de idioma próprio. Veja a seção [v2](#v2--manpe-mvp).
 
 ---
 
@@ -27,10 +23,8 @@ traduzir ou reordenar conteúdo **não exige mexer em componentes**.
 
 ## 2. Stack
 
-- Vite 5 + React 18 (JavaScript), CSS puro com **CSS variables** (sem libs de UI).
-- [`motion`](https://motion.dev) (`motion/react`, `LazyMotion` com `domMax` carregado sob demanda) para parallax, timeline, galeria e a pílula deslizante dos toggles (`layoutId`).
-- Fontes auto-hospedadas via `@fontsource` (Bricolage Grotesque, Inter, JetBrains Mono, Instrument Serif).
-- [`lenis`](https://lenis.darkroom.engineering) opcional (smooth scroll, carregado sob demanda).
+- Vite 5 + React 18 (JavaScript), CSS puro com **CSS variables** (sem libs de UI nem de animação).
+- Fonte auto-hospedada via `@fontsource-variable/albert-sans` (um arquivo para todos os pesos).
 - i18n próprio e leve (Context API), sem dependências extras.
 - ESLint 9 (flat config).
 - Deploy: **Cloudflare Workers** (static assets, `wrangler.jsonc`).
@@ -61,7 +55,7 @@ site.json ──► sections[] (ordem + enabled)
    `src/engine/registry.js`.
 3. Cada componente em `src/sections/` lê **dados estruturais** (`site.json`, `projects.json`) e
    **textos** pelo `t()` do i18n.
-4. `src/engine/validate.js` roda em modo dev e **avisa no console** sobre chaves de tradução
+4. `src/engine/validate.js` roda em modo dev (chamado em `main.jsx`) e **avisa no console** sobre chaves de tradução
    ausentes, `type` desconhecido, projetos sem campos obrigatórios, etc.
 5. Tipos do conteúdo estão documentados em JSDoc em `src/engine/types.js`.
 
@@ -75,9 +69,7 @@ site.json ──► sections[] (ordem + enabled)
 Vantagem: para traduzir o site inteiro, basta um arquivo por idioma; o validador acusa o que faltar.
 
 ### Seções disponíveis (registry)
-`hero`, `bento` (aliases `stats`, `counters`, `capabilities`, `skills`), `about`, `marquee`, `projects`,
-`experience` (alias `timeline`), `testimonials` (desativada), `process` (alias `steps`), `plans` (alias `pricing`),
-`contact`, `footer`.
+`hero`, `services`, `projects`, `process`, `plans`, `contact`, `footer`.
 
 ---
 
@@ -86,21 +78,25 @@ Vantagem: para traduzir o site inteiro, basta um arquivo por idioma; o validador
 ```
 portfolio/
 ├─ public/
-│  ├─ favicon.svg, favicon{,-light}-{16,32}.png, apple-touch-icon.png   # ícones (logo A1, traço fino)
+│  ├─ favicon.svg, favicon-{16,32}.png, apple-touch-icon.png   # símbolo da logo (sem olhos nos tamanhos pequenos)
 │  ├─ og-{pt,en,es}.png          # imagens de prévia 1200×630
-│  └─ projects/<project-id>/      # imagens de cada projeto (cover, gallery-N)
+│  └─ projects/<project-id>/      # capa de cada projeto
+├─ scripts/
+│  ├─ seo-heads.js                # <head> por idioma no build
+│  └─ illustrations/              # gerador das ilustrações 3D (fora do build)
 ├─ src/
 │  ├─ data/
-│  │  ├─ site.json                # config compartilhada: tema, seções, contatos, planos, idiomas
+│  │  ├─ site.json                # config compartilhada: seções, contatos, planos, preços, idiomas
 │  │  ├─ projects.json            # projetos (dados estruturais)
 │  │  └─ locales/{pt-BR,es,en}.json
-│  ├─ engine/                     # registry, PageRenderer, loader, validação, tema, efeitos, tipos, region (preços)
+│  ├─ engine/                     # registry, PageRenderer, validação, tipos, channels (links), region (preços)
 │  ├─ i18n/                       # provider + hook useI18n
-│  ├─ components/                 # Header, Wordmark, ListSelect/LanguageSelect/RegionSelect, Flag, ThemeToggle,
-│  │                              # Section, Loader, Counter, Icon, SmartImage, Segmented, ChannelOverlay/Link, PlansCompare…
+│  ├─ illustrations/              # camada de desenhos: Illustration, LogoDoors, geometria da logo e os WebP
+│  ├─ components/                 # Header, Wordmark, ListSelect/LanguageSelect/RegionSelect, Flag, Breakable
 │  ├─ sections/                   # um componente por tipo de seção
-│  ├─ hooks/                      # useCardFx, useMagnetic, usePlanCta, useMediaQuery
-│  ├─ App.jsx  main.jsx  styles.css
+│  ├─ tokens.css                  # tokens visuais (único lugar para paleta, véus, escalas e enquadramento)
+│  ├─ styles.css                  # estilos, só consome os tokens
+│  ├─ App.jsx  main.jsx  fallback-fonts.css
 ├─ index.html  vite.config.js  eslint.config.js
 └─ LICENSE  .editorconfig  .gitignore
 ```
@@ -110,7 +106,7 @@ portfolio/
 ## 5. Como editar o conteúdo (passo a passo)
 
 ### 5.1 Adicionar um projeto
-1. Crie a pasta `public/projects/meu-projeto/` com `cover.webp` (e, se quiser, `gallery-1.webp`…).
+1. Crie a pasta `public/projects/meu-projeto/` com `cover.webp`.
 2. Em `src/data/projects.json`, adicione:
    ```json
    {
@@ -119,15 +115,12 @@ portfolio/
      "status": "production",
      "confidential": false,
      "cover": "cover.webp",
-     "gallery": ["gallery-1.webp"],
-     "links": { "demo": "https://...", "repo": "" },
-     "testDrive": { "enabled": false, "url": "" }
+     "links": { "demo": "https://...", "repo": "" }
    }
    ```
    - `status`: `production` | `in-progress` | `archived` | `internal` ("Em produção · Uso corporativo") | `completed` ("Concluído").
-   - `confidential: true` mostra o selo **Confidencial** (use sem links).
-   - Links vazios não aparecem; com `gallery` vazia a capa não abre o lightbox.
-   - A numeração "01", "02" é automática (ordem do array). O card final "Seu projeto aqui" é sempre o último.
+   - `confidential: true` acrescenta "Confidencial" (use sem links). Links vazios não aparecem.
+   - O m gigante tem dois vãos: eles mostram as capas dos **dois primeiros** projetos. Do terceiro em diante, o projeto entra só na lista.
 3. Em **cada** `locales/*.json → projects.items`: `"meu-projeto": { "title", "description", "alt" }`.
    Tags traduzíveis: `projects.tags.<Tag>` (ex.: `"Arquitetura": "Architecture"`); sem entrada, a tag aparece como está.
 
@@ -136,32 +129,27 @@ As capas atuais (`public/projects/sinapse/cover.svg`, `public/projects/bankup/co
 abstratas** — os sistemas são corporativos e não expõem telas. Para usar prints reais:
 1. Capture em 1600×1000 ou 1200×750 (16:10), **com dados fictícios** (nunca dados de clientes/colaboradores).
 2. Exporte em WebP (~80% de qualidade, até ~200 KB): `cwebp -q 80 print.png -o cover.webp`.
-3. Salve em `public/projects/<id>/cover.webp` (+ `gallery-1.webp`, `gallery-2.webp`… se quiser galeria).
-4. Atualize `cover` / `gallery` no `projects.json` e revise o `alt` nos 3 idiomas.
-A capa fica escurecida/dessaturada por padrão e ganha cor no hover/foco — não é preciso editar a imagem.
+3. Salve em `public/projects/<id>/cover.webp`.
+4. Atualize `cover` no `projects.json` e revise o `alt` nos 3 idiomas.
+No vão do m aparece só a faixa central da capa (proporção de cerca de 1:2): deixe o importante no meio.
 
-### 5.3 Planos (abas, cards, comparativo, notas, FAQ)
+### 5.3 Planos (prédios, garantias, FAQ)
 Todos os planos são **mensais, pré-pagos, sem taxa de adesão**. Estrutura em `site.json → plansConfig`:
 
 | Chave | O que faz |
 |---|---|
-| `categories[]` | abas (`sites`, `systems`): `{ id, priceKey, plans[], compare.groups[] }` |
-| `categories[].plans[]` | `{ id, highlight, inherits, cta? }` — `highlight` = "Recomendado"; `inherits` = "Tudo do anterior +" |
-| `compare.groups[]` | `{ id, rows: [{ id, values: { <planoId>: true \| false \| "price" \| "v:<id>" }, footnotes?: [1,2] }] }` |
-| `customBand` | faixa "Sob Medida" (`cta.type`: whatsapp/email/url) |
-| `trust` | ids da faixa de garantias → `plans.trust.<id>` |
-| `footnotes` | notas ¹ ² exibidas sob a tabela → `plans.footnotes.<n>` |
-| `disclaimer` | `true` exibe `plans.disclaimer` sob a tabela |
+| `categories[]` | `{ id, priceKey, plans[], hidden?, notice? }`. `hidden: true` tira a categoria da página sem apagar planos e preços; com `notice: true`, um convite entra no lugar |
+| `categories[].plans[]` | `{ id, highlight, inherits }` — `highlight` = "Recomendado"; `inherits` = "Tudo do anterior +". Até 4 por categoria (um prédio para cada) |
+| `trust` | ids das garantias → `plans.trust.<id>` |
+| `disclaimer` | `true` exibe `plans.disclaimer` ao lado do FAQ |
 | `faq` | ids das perguntas → `plans.faq.<id>.{q,a}` |
 
-Textos: `plans.categories.<cat>.{label, plans.<id>.{name, audience, features[]}}`, `plans.groups.<id>`,
-`plans.rows.<id>.{label,tip}`, `plans.values.<id>`. Na tabela, `"price"` mostra a mensalidade da região.
-O CTA abre o overlay e depois o WhatsApp com `contact.planMessage`
-(`{category}`, `{plan}`, `{price}` = preço regional formatado).
+Textos: `plans.categories.<cat>.{label, plans.<id>.{name, audience, features[]}, notice}`.
+O botão abre o WhatsApp com `contact.planMessage` (`{category}`, `{plan}`, `{price}` = preço regional formatado).
 
 ### 5.3.1 Preços por região (`site.json → pricing`)
 O preço **não depende do idioma** da interface, e sim da **região**:
-1. escolha manual no seletor "Brasil · BRL" da seção Planos (salva em `localStorage` → `portfolio.region`);
+1. escolha manual no seletor "Brasil, BRL" da seção Planos (salva em `localStorage` → `portfolio.region`);
 2. senão, a primeira tag de `navigator.languages` cujo país esteja em `countries` (ex.: `es-MX` → MX, `en-GB` → EU, `es-PE` → LATAM);
 3. senão, o idioma sem região em `languages` (`pt` → BR, `en` → US, `es` → LATAM, `de`/`fr`/`it`… → EU);
 4. senão, `defaultRegion` (US).
@@ -175,7 +163,7 @@ O preço **não depende do idioma** da interface, e sim da **região**:
 ```
 - Formatação: `Intl.NumberFormat(locale, { style: 'currency', currency })`, sem casas decimais.
 - `domainFee` = taxa de transferência/registro do domínio em cancelamentos antes de 12 meses; entra no
-  `{fee}` de `plans.domainClause` (nota ² e FAQ de cancelamento/domínio).
+  `{fee}` de `plans.domainClause` (FAQ de cancelamento e de domínio).
 - Nome da região em `plans.region.names.<id>` (3 idiomas). Regiões fora do BRL mostram `plans.currencyNote`.
 - **Argentina**: cobrada em USD (inflação). A tabela em ARS fica em `alternatives` com `enabled: false`;
   para ativar, copie os valores para `sites`/`sistemas`/`domainFee` e troque `currency` para `ARS`.
@@ -198,11 +186,10 @@ O preço **não depende do idioma** da interface, e sim da **região**:
 3. Em `site.json → locales`: `{ "code": "fr", "label": "FR", "name": "Français" }` e, para a bandeira, um SVG em `components/Flag.jsx`.
 
 ### 5.5 Reordenar / ativar / desativar seções
-Edite a ordem do array `site.json → sections` ou altere `enabled`. Ex.: para mostrar depoimentos,
-`"testimonials" → "enabled": true`.
+Edite a ordem do array `site.json → sections` ou altere `enabled`.
 
-### 5.6 Alterar o tema
-Veja a seção **Design system** abaixo (`site.json → theme` e `effects`).
+### 5.6 Alterar o visual
+Veja a seção **Design system** abaixo (`src/tokens.css`).
 
 ### 5.7 Contatos
 `site.json → contact`:
@@ -214,84 +201,53 @@ Veja a seção **Design system** abaixo (`site.json → theme` e `effects`).
 ```
 - `whatsapp` só com dígitos (DDI + DDD + número); `whatsappDisplay` é o texto exibido/copiado.
 - Mensagem pré-preenchida do WhatsApp: `contact.whatsappText`; assunto do e-mail: `contact.emailSubject`;
-  mensagem dos planos: `contact.planMessage` (`{plan}`, `{billing}`, `{currency}`) — em cada idioma.
-- Os canais aparecem na seção Contato (cards com copiar), no rodapé e no botão do cabeçalho.
-- Ao clicar, um overlay do canal ("Abrindo WhatsApp…") aparece por ~700ms e então abre o link
-  (Esc/Cancelar interrompe; "Abrir agora" abre na hora). Com movimento reduzido, abre direto.
-  Se o navegador bloquear a nova aba, o link abre na própria página. Campos vazios ocultam o canal.
+  mensagem dos planos: `contact.planMessage` — em cada idioma.
+- O WhatsApp é obrigatório: é o destino de todos os botões. Os outros canais somem da seção Contato quando vazios.
 
 ## 6. Design system
 
-Direção visual **"Rosé & Wine"**: B2B profissional com personalidade — rosa/vinho, profundidade
-(blobs, grade, grão, cards sobrepostos), tipografia expressiva e movimento sutil. Tudo em `src/data/site.json`.
+Direção visual **"Maquete"**: a logo é um prédio em obra, montado por macaquinhos, sobre um fundo de estúdio único.
+A página inteira usa as mesmas peças (arco, meia-lua, cubo âmbar) da logo aos desenhos. Só existe o tema claro.
 
-### 6.1 Paleta (`theme.palette.light|dark`)
-| Token | Light | Dark (rose-black) | Uso |
-|---|---|---|---|
-| `bg` | `#FFF7FA` | `#1A0B14` | fundo |
-| `surface` / `surface2` | `#FFFFFF` / `#FFEFF5` | `#24111C` / `#2E1623` | cards / seções alternadas |
-| `border` | `#F3CFDD` | `#3D1F2F` | bordas |
-| `text` / `muted` | `#2A0F1E` / `#6B4458` | `#FCEAF2` / `#C9A3B6` | texto |
-| `primary` / `onPrimary` | `#D81B60` / `#FFFFFF` | `#FF5FA2` / `#1A0B14` | preenchimento de botões, pílulas |
-| `primaryText` | `#C2185B` | `#FF7AB3` | primária em texto (AA) |
-| `secondary` | coral `#B4442A` | pêssego `#FFB38A` | texto de apoio |
-| `accent` | berry `#7A1E4F` | orquídea `#E879B9` | detalhes |
-| `highlight` / `onHighlight` | `#FF8A65` / `#2A0F1E` | `#F5C26B` / `#1A0B14` | CTA do plano recomendado |
-| `success` | `#0F7A6C` | `#7FE3CF` | checks, status |
-| `gradient` | `#C2185B → #D81B60 → #E5533D` | `#FF5FA2 → #FF7F8E → #FFB38A` | bordas; em texto **só em tamanhos grandes** |
-| `mesh` / `meshOpacity` | `#FF6FA8 #FFB199 #F7A8D0` / `.22` | `#FF4F9A #8A1F55 #FF9E7A` / `.30` | blobs do hero |
+### 6.1 Tokens (`src/tokens.css`)
+Fonte única de paleta, véus (degradês atrás dos desenhos), escalas de texto, medidas e **enquadramento das ilustrações**
+(`--art-*`: largura e deslocamento por seção), com os ajustes de cada tela no mesmo arquivo.
 
-Cada chave vira `--c-<chave-em-kebab>` (`primaryText` → `--c-primary-text`, `surface2` → `--c-surface2`),
-`gradient` → `--grad`, `mesh` → `--mesh-1..3`; o `<meta name="theme-color">` acompanha o `bg`.
-Todas as combinações de texto foram checadas para contraste **WCAG AA** nos dois temas.
+| Token | Cor | Uso |
+|---|---|---|
+| `--pink` | `#FFC4D6` | fundo |
+| `--pink-light` | `#FFE1EA` | fundo de Planos e Contato, realces |
+| `--wine` | `#3B1023` | texto, botões, seção Projetos, rodapé |
+| `--amber` | `#FFB81C` | olhos da logo, plano recomendado, arco do contato |
 
-### 6.2 Tipografia (`theme.fonts`)
-- **Bricolage Grotesque** 600/700 — títulos · **Inter** 400/500 — corpo · **JetBrains Mono** — números,
-  tags, preços · **Instrument Serif** itálico — apenas a palavra `[[destacada]]` do título do hero.
-- Auto-hospedadas via `@fontsource` (subset latin, `font-display: swap`), importadas em `src/main.jsx`.
-  Para trocar: instale `@fontsource/<fonte>`, troque o import e o nome em `theme.fonts`.
+O verde das árvores existe só dentro das ilustrações. Todo texto tem contraste de pelo menos 4,5:1.
 
-### 6.3 Efeitos (`effects`)
-| Chave | Efeito |
-|---|---|
-| `loader` | "Desenho vivo": traço do macaco desenhado, mandíbula com pulinho, olhos dourados piscam e o símbolo voa em arco até o header (FLIP, só WAAPI). Overlay `aria-hidden` sobre o site; espera `load` + `document.fonts.ready` + `document.fonts.load()` das fontes do header/hero (peso/estilo exatos) + `decode()` das imagens da 1ª dobra (mín. ~1,5s, teto 4s); enquanto essas fontes não chegam o site fica com opacity 0 sob o overlay, e a que não chegar até o teto fica no fallback nessa visita (sem troca = sem CLS). Toque/clique ou qualquer tecla pula (~150ms). 1ª visita da sessão (`sessionStorage portfolio.loaded`). Ritmo: `TIME_SCALE` em `Loader.jsx`. As fontes da 1ª dobra têm `<link rel="preload">` no `index.html` |
-| `heroMesh` / `ambientBlobs` | blobs do hero / movimento lento 30–45s (pausa com aba oculta ou hero fora da tela) |
-| `grain` / `bgGrid` | ruído SVG (~4%) e grade no hero |
-| `headlineReveal` | título palavra por palavra com máscara (~40ms) + sublinhado em gradiente que cresce |
-| `scrollReveal` | fade + 16px ao rolar (CSS scroll-driven com `@supports`; fallback IntersectionObserver) |
-| `skeleton` | shimmer enquanto imagens carregam (aspect-ratio fixo, sem CLS) |
-| `parallax` | camadas do hero (malha e texto; 40–80px) |
-| `magnetic` | CTAs "magnéticos" (Ver projetos, Fale comigo, planos; máx. 7px) |
-| `cardTilt` | inclinação 3D dos cards (máx. 6deg) — **desligado por padrão** |
-| `cursorSpotlight` | brilho + borda em gradiente que seguem o cursor nos cards |
-| `marquee` / `counters` | faixa de tecnologias / contagem animada |
-| `dividers` | `"wave"` (padrão: ondas SVG por máscara nas seções alternadas, altura = largura × 128/1440, reservada no padding → sem CLS) \| `"diagonal"` \| `"none"` |
-| `decor` | "Ecossistema orgânico" (Fase 2), só decorativo (`aria-hidden`, `pointer-events: none`): texto em curva com a stack sobre a onda antes de Experiência (`"curveText": true` na seção; ≥681px), texto vertical na margem do hero (≥1320px), "FULL STACK" gigante vazado no rodapé do Contato, tags flutuantes em Projetos (≥681px) e Como funciona (≥1024px) que derivam uma vez ao entrar na tela e param em <5s. Parallax por CSS scroll-driven (`@supports`), estático com movimento reduzido. Palavras-chave (sempre em inglês) numa lista única: `src/data/keywords.js`. Cantos assimétricos 48/14 em `--radius-org` |
-| `footerScene` | Footer orgânico (Fase 3, arte do Leonardo): grama em 3 camadas, árvores com copa separada e vaga-lumes no topo do footer; o conteúdo do footer fica sobre o "chão" musgo (`#1F3F29`, paleta escura nos 2 temas, contraste ≥ 4.5:1). SVG externo otimizado (svgo: `src/assets/footer/scene.svg` desktop, `scene-m.svg` ≤680px, mais simples), baixado só quando o footer chega perto e dividido em camadas inline; altura por `aspect-ratio` (sem CLS). Balança ~5s a cada entrada na tela e assenta (WCAG 2.2.2); fora da tela, aba oculta ou movimento reduzido: estático. A palavra gigante (Fase 2) passa a morar na cena, atrás da grama. Slot vazio `.fscene__bichos` (entre a grama do meio e a da frente) para os bichos da Fase 4. Cores por tema nas variáveis `--fs-*` (claro: fundo em sálvia, sem vaga-lumes) |
-| `bichos` | Bichos esporádicos (Fase 4, arte do Leonardo): sagui, pássaro e capivara. Um por vez, a cada 20–60s (sorteio), nunca a mesma espécie duas vezes seguidas; cada aparição dura ≤ 4,4s e o bicho sai da tela (ou some na grama). Lugares: footer (`.fscene__bichos`, só com o footer visível — capivara andando na grama, sagui pendurado na copa, pássaro pousando na árvore) e fundo da página em áreas vazias conferidas na hora contra o texto real (pássaro na faixa sem texto antes de uma seção alternada; sagui na borda direita do hero, só > 680px, balançando pendurado pela cauda num galho `#2E5A3A` que entra e sai junto com ele). `aria-hidden`, `pointer-events: none`, só transform/opacity; as animações internas (pernas, asa, cauda) só existem durante a aparição. Chunk separado (`src/bichos/`) carregado depois do loader, com a página ociosa (`requestIdleCallback`). Nada com `prefers-reduced-motion`, Economia de dados (`saveData`) ou aba oculta (cancela na hora). Claro: rosa escuro `#9A4D72` |
-| `smoothScroll` | Lenis (carregado só se ligado) — **desligado por padrão** |
+**Cortes de tela:** 900px (composição de celular e tablet em pé) e 1280px. Variáveis CSS não funcionam em media query,
+então o 900 se repete em `tokens.css`, `styles.css`, `src/engine/breakpoints.js` e no preload do hero em `index.html`.
 
-**QA dos bichos (só para teste, não afeta produção):** `?bichos=debug` encurta o intervalo para 3–5s e expõe
-`window.__bichos` no console — `__bichos.ids` (lugares) e `__bichos.force('footer-capivara' | 'footer-sagui' | 'footer-passaro' | 'bg-passaro' | 'bg-sagui')`,
-que devolve `false` se aquele lugar não estiver livre/visível na tela agora. `?bichos=off` desliga.
+### 6.2 Tipografia
+**Albert Sans** variável: 800 nos títulos, 700 nos botões, 500 na navegação, 400 no texto. O subset latin tem `<link rel="preload">`,
+e `src/fallback-fonts.css` ajusta as medidas da fonte local para o texto não pular na troca (sem CLS).
+Ao trocar a fonte: import em `main.jsx`, `--font` em `tokens.css`, preload em `index.html` e as medidas em `fallback-fonts.css`.
 
-Micro-interações fixas: gradiente que desliza nos botões + seta que avança, checks da tabela que se
-redesenham no hover da linha, pílula deslizante nas abas (Sites/Sistemas, comparativo mobile).
+### 6.3 Ilustrações (`src/illustrations/`)
+- `<Illustration name="hero" compact="hero-mobile" priority />`: imagem decorativa com espaço reservado. `compact` troca a
+  composição até 900px; `priority` é só para a primeira dobra (as outras carregam sob demanda).
+- `<LogoDoors images={[...]} />`: o m gigante com uma imagem em cada vão.
+- `logo.js`: geometria da logo, usada também por `components/Wordmark.jsx`.
+- Nomes por convenção: serviço = id em `site.json → services`; etapas = `step-1` a `step-4`; planos = `plan-1` a `plan-4`.
 
-**Movimento reduzido** (`prefers-reduced-motion`): `MotionConfig reducedMotion="user"` + CSS — loader vira só um fade de ~200ms,
-blobs estáticos, skeleton estático, só fades simples, overlays de contato abrem o link na hora.
+**Editar ou criar um desenho:** as cenas são 3D, descritas em `scripts/illustrations/scenes.js` (sem arquivo ou licença de terceiros).
+Rode `npm run dev`, abra `/scripts/illustrations/render.html?scene=<nome>`, clique na imagem para baixar o WebP e salve em
+`src/illustrations/`. Cena nova também entra em `SIZES`, no `Illustration.jsx`.
 
-### 6.4 Contadores e tecnologias
-- `site.json → stats`: `{ "id", "value", "decimals?", "prefix?", "suffix?" }`; rótulos em `stats.items.<id>`.
-  O separador decimal segue o idioma (99,9% / 99.9%).
-- `site.json → capabilities`: ids → `capabilities.items.<id>.{name, description}`.
-- `site.json → bento.items`: `{ "ref": "stat:<id>" | "cap:<id>", "size": "sm" | "md" | "xl", "icon": "shield" }`
-  (ícones em `components/Icon.jsx`). `xl` = caixa grande com brilho animado.
-- `site.json → marquee.items`: nomes de tecnologias (não traduzidos); título em `marquee.title`.
-- Título do hero: `hero.headline`; o trecho entre `[[ ]]` recebe o gradiente.
-- Marca (logo A1, macaco + "manpe"): `site.json → brand.name` + `components/Wordmark.jsx` (lockup símbolo +
-  "manpe" no header, loader e rodapé; texto real em Bricolage; `symbolOnly` abaixo de ~24px) e os ícones em `public/` (`favicon.svg`,
-  `favicon-16/32.png` escuros + `favicon-light-16/32.png` por `prefers-color-scheme`, `apple-touch-icon.png`, `og-*.png`). Para trocar o logo, altere só esses arquivos.
+### 6.4 Movimento
+O prédio do hero assenta uma vez ao abrir, e em "Como funciona" a obra troca de fase conforme a etapa que cruza o meio da tela.
+Com `prefers-reduced-motion`, tudo troca sem animação.
+
+### 6.5 Logo
+`components/Wordmark.jsx` (palavra), `public/favicon.svg` (símbolo sem olhos e de hastes grossas, para menos de 40px),
+`favicon-16/32.png`, `apple-touch-icon.png` e `og-*.png`. O título do hero aparece dentro das `og-*.png`: se mudar o texto, refaça as três.
 
 ---
 
@@ -309,7 +265,7 @@ blobs estáticos, skeleton estático, só fades simples, overlays de contato abr
   e JSON-LD (Person + ProfessionalService). Nada disso é trocado via JS — crawlers e prévias de
   link não executam JS. `siteUrl`, `ogLocale` e `ogImage` ficam em `site.json`.
 - `public/robots.txt` e `public/sitemap.xml` (com alternates `xhtml:link`) apontam para `siteUrl`.
-- Assets do `index.html` com caminho absoluto (`/favicon.svg`, `/favicon-32.png`, `/apple-touch-icon.png`),
+- Assets do `index.html` com caminho absoluto (`/favicon.svg`, `/apple-touch-icon.png`),
   para funcionar também em `/en/` e `/es/`.
 - Chave ausente → fallback para o idioma padrão + aviso no console (dev).
 
@@ -317,50 +273,14 @@ blobs estáticos, skeleton estático, só fades simples, overlays de contato abr
 
 ## 8. Roadmap
 
-### Fase 1 — MVP ✅
-Motor de renderização por JSON, i18n PT/ES/EN, tema claro/escuro, vitrine com galeria/lightbox,
-planos, contato, validação de conteúdo, workflow de deploy.
-
-### Redesign visual ✅
-- **Fase A** ✅ tokens de tema via JSON, hero com mesh/grade/grão e gradiente no título, scroll reveal,
-  cards com zoom/borda em gradiente/spotlight, contadores, marquee, divisores, plano recomendado em destaque,
-  rótulos mono.
-- **Fase B** ✅ `motion` (LazyMotion): parallax em camadas no hero com mockup de painel + cards flutuantes,
-  timeline com cabeçalho sticky e progresso ligado ao scroll, animações da galeria, tilt e Lenis opcionais.
-- **Fase C** ✅ paleta "Rosé & Wine", nova tipografia, loader com monograma, skeletons, blobs ambientes,
-  título animado, micro-interações, títulos de seção sem duplicação, planos comparativos (toggle,
-  tabela, garantias, FAQ) e contatos reais com overlay de abertura.
-
-### v2 — Manpe (MVP) ✅
-- **Identidade**: marca Manpe (wordmark SVG com "M" desenhado no loader, favicon M), títulos/meta novos.
-- **Conteúdo real** nos 3 idiomas: hero, sobre, diferenciais, experiência, projetos Sinapse e Bankup; sem "(exemplo)".
-- **Hero** mínimo e imersivo (malha animada, título gigante com destaque em brilho, CTAs magnéticos); mockup removido.
-- **Bento** unindo números (contadores animados) e diferenciais.
-- **Destaques no mobile (≤ 680px, `MOBILE_BENTO`)**: bento compacto — destaque grande (min. 180px), stats pequenos
-  numa faixa única de 3 colunas e diferenciais num card com lista (descrição limitada a 2 linhas); desktop inalterado.
-- **Projetos** em trilho horizontal fixo no desktop (scroll vertical → horizontal) e swipe com scroll-snap no mobile/
-  movimento reduzido; capa dessaturada que ganha cor no hover, tags que sobem em sequência, card "Seu projeto aqui".
-- **Projetos no mobile (≤ 680px, `MOBILE_DECK`)**: deck de cards empilhados (`ProjectDeck.jsx`) — palco sticky,
-  `animation-timeline: view()` (fallback IntersectionObserver), até 3 cards visíveis, contador "1 de N"
-  (`projects.deck.*`), painel inferior `<dialog>` com os detalhes (fecha por X, arrasto, Esc, fundo e "voltar").
-  Com movimento reduzido vira lista simples.
-- **Como funciona**: stepper de 4 etapas (sem prazos), avanço automático lento e pausável.
-- **Planos** mensais pré-pagos com abas Sites/Sistemas, faixa Sob Medida, tabelas por categoria com notas ¹ ²,
-  aviso de escopo, garantias e **preços por região** (BRL, USD, EUR, MXN, CLP, COP).
-- **Cabeçalho**: seletor de idioma em dropdown, botão de tema com morph sol/lua centralizado.
+### Concluído
+Motor de renderização por JSON, i18n PT/ES/EN com uma URL por idioma, planos com preço por região, domínio próprio e SEO,
+e o visual "Maquete" (nova logo, ilustrações 3D próprias). As versões anteriores estão no histórico do git.
 
 ### Próximos passos
-- Prints reais (WebP, dados fictícios) no lugar das capas abstratas; OG image por idioma.
-- Depoimentos reais (ativar `testimonials`).
-- Domínio próprio (CNAME), `sitemap.xml`, `robots.txt`.
+- Prints reais (WebP, dados fictícios) no lugar das capas abstratas.
 - Checkout/assinatura (Pix, boleto, cartão internacional) e página de termos/contrato.
 - Estudos de caso detalhados (Sinapse, Bankup).
-
-### Fase 2 — Conteúdo real + imagens + domínio
-- Textos reais (bio, competências, experiência) nos 3 idiomas.
-- Projetos reais com capturas de tela (sem expor dados de clientes; usar dados fictícios).
-- Planos e preços definidos; CTAs reais (WhatsApp/e-mail/checkout).
-- Deploy em produção + domínio próprio (CNAME), Open Graph image, `sitemap.xml`, `robots.txt`.
 
 ### Fase 3 — Test Drive
 Aba/rota dedicada para **acesso limitado e guiado** aos sistemas desenvolvidos:
@@ -371,7 +291,7 @@ Aba/rota dedicada para **acesso limitado e guiado** aos sistemas desenvolvidos:
 - **Autenticação** leve (link mágico/e-mail ou formulário de solicitação) para controlar acesso e
   evitar abuso; rate limiting.
 - **Analytics** de uso do demo (quais telas, tempo, conversão para contato).
-- No portfólio: o campo `testDrive` de cada projeto passa de "Em breve" para um botão real.
+- No site: um botão de Test Drive em cada projeto.
 
 ### Fase 4 — Extras
 - Blog / estudos de caso (cases) com MDX.
@@ -418,7 +338,6 @@ Importe o repositório; framework Vite; build `npm run build`; output `dist`. N�
 - [x] Definir planos e preços reais por região
 - [x] Deploy na Cloudflare (Worker `manpestudio`) e GitHub Pages só com redirecionamentos
 - [x] Domínio próprio, OG image, sitemap e robots
-- [x] Números reais em `site.json → stats`
 - [ ] Revisar acessibilidade (Lighthouse) e performance
 - [ ] Planejar Fase 3 (Test Drive)
 

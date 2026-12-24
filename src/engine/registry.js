@@ -1,10 +1,6 @@
 import Hero from '../sections/Hero.jsx';
-import Bento from '../sections/Bento.jsx';
-import About from '../sections/About.jsx';
-import Marquee from '../sections/Marquee.jsx';
+import Services from '../sections/Services.jsx';
 import Projects from '../sections/Projects.jsx';
-import Experience from '../sections/Experience.jsx';
-import Testimonials from '../sections/Testimonials.jsx';
 import Process from '../sections/Process.jsx';
 import Plans from '../sections/Plans.jsx';
 import Contact from '../sections/Contact.jsx';
@@ -17,23 +13,10 @@ import Footer from '../sections/Footer.jsx';
  */
 export const registry = {
   hero: Hero,
-  bento: Bento,
-  stats: Bento, // aliases da v1: números + diferenciais agora vivem no bento
-  counters: Bento,
-  capabilities: Bento,
-  skills: Bento,
-  about: About,
-  marquee: Marquee,
+  services: Services,
   projects: Projects,
-  experience: Experience,
-  timeline: Experience,
-  testimonials: Testimonials,
   process: Process,
-  steps: Process,
   plans: Plans,
-  pricing: Plans,
   contact: Contact,
   footer: Footer,
 };
-
-export { UNNUMBERED } from './sectionMeta.js';

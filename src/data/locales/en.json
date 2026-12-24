@@ -1,10 +1,8 @@
 {
   "nav": "Navigation",
+  "skip": "Skip to content",
   "lang": "Language",
-  "theme": "Toggle theme",
   "headerCta": "Let's talk",
-  "headerCtaAria": "Chat with me on WhatsApp",
-  "loader": "Loading",
   "meta": {
     "title": "Manpe — Miguel Ribeiro | Tech Lead & Full Stack Developer",
     "description": "Portfolio of Miguel Ribeiro, Full Stack Developer and Tech Lead. Specialized in building robust, secure, quality-driven systems."
@@ -12,72 +10,35 @@
   "hero": {
     "eyebrow": "Tech Lead & Full Stack Developer",
     "title": "Miguel Ribeiro",
-    "headline": "[[Secure]], scalable software built around the user experience.",
-    "subtitle": "Secure, scalable, high-performance systems that combine code quality with an excellent user experience.",
+    "headline": "Secure, scalable software built around the user experience.",
+    "subtitle": "Manpe designs, builds and maintains custom websites and systems. Prepaid monthly plans with no setup fee and no lock-in.",
     "ctaPrimary": "See projects",
     "ctaSecondary": "Let's talk"
   },
-  "bento": {
+  "services": {
     "title": "Why work with me",
-    "subtitle": "End-to-end experience, with security as the starting point."
-  },
-  "stats": {
-    "title": "By the numbers",
-    "items": {
-      "years": "Years of experience",
-      "security": "Security focus",
-      "uptime": "Availability",
-      "support": "Response time"
-    }
-  },
-  "about": {
-    "title": "About",
-    "paragraphs": [
-      "I'm a Full Stack Developer and Tech Lead with solid experience managing the full software development lifecycle. My path ranges from facilitating agile teams as a Scrum Master to architecting corporate platforms and writing executive proposals for data governance and security.",
-      "I work with an end-to-end mindset, making sure infrastructure and back-end are robust while the front-end delivers a smooth, intuitive user experience. I care deeply about delivery quality, applying advanced practices such as code obfuscation, encryption and automated pipelines to protect system integrity.",
-      "What sets me apart is combining technical depth with strategic vision. I start from the business problem to build tailored platforms that not only solve today's needs but are ready to scale securely in any industry."
-    ]
-  },
-  "capabilities": {
-    "title": "Capabilities",
+    "subtitle": "End-to-end experience, with security as the starting point.",
     "items": {
       "frontend": {
         "name": "Front-end & UX",
-        "description": "Dynamic, responsive interfaces built for usability and performance.",
-        "descriptionShort": "Responsive interfaces built for usability and performance."
+        "description": "Dynamic, responsive interfaces built for usability and performance."
       },
       "backend": {
         "name": "Back-end & Architecture",
-        "description": "Robust APIs, database architecture and scalable business logic.",
-        "descriptionShort": "Robust APIs, databases and scalable business logic."
+        "description": "Robust APIs, database architecture and scalable business logic."
       },
       "security": {
         "name": "Security & Technical Leadership",
-        "description": "Data governance, end-to-end encryption, agile methodologies (Scrum) and development team management.",
-        "descriptionShort": "Data governance, encryption, Scrum and team leadership."
+        "description": "Data governance, end-to-end encryption, agile methodologies (Scrum) and development team management."
       }
     }
-  },
-  "marquee": {
-    "title": "Technologies I work with"
   },
   "projects": {
     "title": "Projects",
     "subtitle": "A selection of work — sensitive details kept confidential.",
-    "hint": "Scroll to explore",
     "demo": "Demo",
     "repo": "Code",
-    "testDrive": "Test Drive",
-    "soon": "Coming soon",
-    "gallery": "Open gallery",
-    "close": "Close",
-    "prev": "Previous",
-    "next": "Next",
     "confidential": "Confidential",
-    "deck": {
-      "counter": "{n} of {total}",
-      "open": "View details"
-    },
     "status": {
       "production": "In production",
       "in-progress": "In development",
@@ -100,84 +61,40 @@
         "description": "A system managed with Scrum, focused on high-value deliveries and continuous flow.",
         "alt": "Illustrative Bankup cover: a sprint board with delivery flow"
       }
-    },
-    "end": {
-      "title": "Your project here",
-      "text": "Have an idea or a process that deserves to become software? Let's talk about your next project.",
-      "cta": "Start a conversation",
-      "message": "Hi Miguel! I saw your projects on the Manpe website and would like to talk about mine."
     }
-  },
-  "experience": {
-    "title": "Experience",
-    "items": [
-      {
-        "period": "2023 — Present",
-        "role": "Tech Lead & Full Stack Developer",
-        "org": "Hermanos TI",
-        "description": "Leading the development team, architecting internal management platforms and driving improvements in infrastructure, data governance and encryption."
-      },
-      {
-        "period": "Apr 2025 — Dec 2025",
-        "role": "Scrum Master",
-        "org": "Bankup Project",
-        "description": "Facilitated agile ceremonies and managed the delivery flow, ensuring technical alignment, removing impediments and safeguarding quality across the software lifecycle."
-      }
-    ]
-  },
-  "testimonials": {
-    "title": "Testimonials",
-    "items": []
   },
   "process": {
     "title": "How it works",
     "subtitle": "A simple, transparent process — from the first conversation to continuous improvement.",
-    "labels": {
-      "happens": "What happens",
-      "receive": "What you get",
-      "do": "What you do",
-      "step": "Step",
-      "pause": "Pause auto-advance",
-      "play": "Resume auto-advance"
-    },
+    "receive": "What you get",
     "steps": {
       "conversa": {
         "title": "Conversation",
-        "short": "We get to know your business",
         "happens": "We talk on WhatsApp (or a call) to understand your business, your goals and what needs to be solved.",
-        "receive": "A summary of the conversation and the recommended plan for your case, with a clear scope and a defined monthly fee.",
-        "do": "Tell us about your business, your customers and what you expect from the project."
+        "receive": "A summary of the conversation and the recommended plan for your case, with a clear scope and a defined monthly fee."
       },
       "prototipo": {
         "title": "Prototype",
-        "short": "See it before we build it",
         "happens": "We design the layout and the main navigation flows so you can visualize the result before development starts.",
-        "receive": "A clickable prototype to review, comment on and approve.",
-        "do": "Review the prototype, send adjustments and approve the direction."
+        "receive": "A clickable prototype to review, comment on and approve."
       },
       "desenvolvimento": {
         "title": "Development",
-        "short": "Built with security and quality",
         "happens": "We build the solution following security best practices, with reviewed code and tests, keeping you in the loop at every stage.",
-        "receive": "Frequent progress updates and access to a staging version to test.",
-        "do": "Follow the deliveries, send copy, images and information, and validate the features."
+        "receive": "Frequent progress updates and access to a staging version to test."
       },
       "publicacao": {
         "title": "Launch & evolution",
-        "short": "Live and always improving",
         "happens": "We launch the project, set up the domain and monitoring, and continue with ongoing maintenance.",
-        "receive": "Your website or system live, monitored and supported according to your plan.",
-        "do": "Use it, promote it and tell us what could be better — improvements flow into the maintenance cycle."
+        "receive": "Your website or system live, monitored and supported according to your plan."
       }
     }
   },
   "plans": {
     "title": "Plans",
-    "subtitle": "Prepaid monthly plans with no setup fee and no lock-in. Choose your project type:",
-    "subtitleSingle": "Prepaid monthly plans with no setup fee and no lock-in.",
-    "categoryLabel": "Project type",
+    "subtitle": "Prepaid monthly plans with no setup fee and no lock-in.",
+    "included": "What's included",
     "period": "/mo",
-    "priceNote": "No setup fee · prepaid",
     "highlight": "Recommended",
     "everything": "Everything above +",
     "currencyNote": "Prices in {currency}. Payment by international card or Pix/boleto (Brazil).",
@@ -188,19 +105,6 @@
       "yourData": "Your data is yours",
       "contract": "Contract + receipt",
       "payment": "Pix, boleto or card"
-    },
-    "compareToggle": "Compare all",
-    "compareHide": "Hide comparison",
-    "compareTitle": "Full comparison",
-    "feature": "Feature",
-    "choose": "Choose",
-    "yes": "Included",
-    "no": "Not included",
-    "custom": {
-      "title": "Custom",
-      "text": "For complex scopes, critical integrations or specific needs.",
-      "cta": "Book a call",
-      "message": "Hi Miguel! I'd like to book a call about a Custom project."
     },
     "categories": {
       "sites": {
@@ -298,135 +202,6 @@
         }
       }
     },
-    "groups": {
-      "site": "Website",
-      "system": "System",
-      "domain": "Domain & hosting",
-      "support": "Support",
-      "terms": "Terms"
-    },
-    "rows": {
-      "pages": {
-        "label": "Pages",
-        "tip": "Number of pages on the website. Multiple pages go through a scope review."
-      },
-      "cart": {
-        "label": "Cart and orders",
-        "tip": "Orders sent via WhatsApp or integrated with an external cart API."
-      },
-      "custom": {
-        "label": "Custom features",
-        "tip": "Features built specifically for your business."
-      },
-      "panel": {
-        "label": "Management dashboard with secure login",
-        "tip": "A protected admin area so you can update the site yourself."
-      },
-      "catalog": {
-        "label": "Product catalog and gallery",
-        "tip": "Manage products, photos and gallery from the dashboard."
-      },
-      "analytics": {
-        "label": "Traffic and cart analytics",
-        "tip": "Track visits and cart usage from the dashboard."
-      },
-      "audit": {
-        "label": "Auditing, security and user management",
-        "tip": "Action logs, access control and user roles."
-      },
-      "basic": {
-        "label": "Core features",
-        "tip": "Essential records, queries and workflows."
-      },
-      "importExport": {
-        "label": "Imports and exports",
-        "tip": "Bring data in and out via spreadsheets and other formats."
-      },
-      "modules": {
-        "label": "Custom modules",
-        "tip": "Modules built for your operation's specific processes."
-      },
-      "notifications": {
-        "label": "Notification system",
-        "tip": "In-app and email alerts for important events."
-      },
-      "messaging": {
-        "label": "Messaging",
-        "tip": "Message queues to process tasks reliably."
-      },
-      "apis": {
-        "label": "Dedicated APIs",
-        "tip": "Exclusive APIs to integrate the system with other applications."
-      },
-      "webhooks": {
-        "label": "Webhook integration",
-        "tip": "Send and receive real-time events with external services."
-      },
-      "staging": {
-        "label": "Staging environment",
-        "tip": "A copy of the system to test changes before going live."
-      },
-      "dashboards": {
-        "label": "Custom dashboards",
-        "tip": "Dashboards with the metrics that matter to your business."
-      },
-      "hosting": {
-        "label": "Hosting",
-        "tip": "Server, SSL certificate and deployment included."
-      },
-      "domain": {
-        "label": "Domain",
-        "tip": "The web address of your website or system."
-      },
-      "maintenance": {
-        "label": "Maintenance",
-        "tip": "On-demand adjustments and fixes, included in the monthly fee."
-      },
-      "priority": {
-        "label": "Priority on changes",
-        "tip": "Your requests move to the front of the queue."
-      },
-      "response": {
-        "label": "Response time",
-        "tip": "Maximum time for the first reply to your requests."
-      },
-      "monthly": {
-        "label": "Monthly fee",
-        "tip": "Prepaid monthly amount, charged at the start of each cycle."
-      },
-      "setup": {
-        "label": "Setup fee",
-        "tip": "Amount charged to start the project."
-      },
-      "lockIn": {
-        "label": "Lock-in period",
-        "tip": "Minimum time you must stay on the plan."
-      },
-      "notice": {
-        "label": "Price change notice",
-        "tip": "Minimum advance notice before any price change."
-      }
-    },
-    "values": {
-      "singlePage": "Single page",
-      "upTo5Pages": "Up to 5",
-      "multiPages": "Multiple",
-      "cartWhatsapp": "Via WhatsApp",
-      "cartApi": "External API",
-      "subdomain": "Manpe subdomain",
-      "ownDomain": "Your domain",
-      "managedDomain": "Registration & management included",
-      "onDemand": "On demand",
-      "h48": "Within 48 h",
-      "h24": "Within 24 h",
-      "h12": "Within 12 h",
-      "none": "None",
-      "days30": "30 days"
-    },
-    "footnotes": {
-      "1": "Manpe subdomain in the format yourbusiness.manpestudio.com.br, included at no extra cost. To use your own domain, choose the Professional plan or higher.",
-      "2": "{domainClause} Manpe acts as the technical contact for the domain (at Registro.br, in Brazil) and handles yearly renewal and DNS setup."
-    },
     "disclaimer": "Extra features, complex integrations or third-party tools go through a scope review (Discovery) and may add to the monthly fee. Paid tools requested by the client can be purchased and managed directly by the client or managed by Manpe, with a corresponding increase in the monthly fee.",
     "faqTitle": "Frequently asked questions",
     "faq": {
@@ -481,23 +256,12 @@
   },
   "contact": {
     "title": "Contact",
+    "headline": "Tell me what your business needs to solve.",
     "subtitle": "Pick the channel you prefer — I reply quickly.",
     "email": "Email",
     "whatsapp": "WhatsApp",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "hint": {
-      "email": "For proposals and details",
-      "whatsapp": "Fastest reply",
-      "github": "Code and projects",
-      "linkedin": "Professional background"
-    },
-    "copy": "Copy",
-    "copied": "Copied!",
-    "opening": "Opening {channel}…",
-    "openNow": "Open now",
-    "cancel": "Cancel",
-    "preparing": "Preparing the conversation",
     "whatsappText": "Hi Miguel! I saw the Manpe website and would like to talk about a project.",
     "emailSubject": "Contact from the portfolio — Manpe",
     "planMessage": "Hi Miguel! I'm interested in the {category} — {plan} plan ({price}/mo). Can we talk?"

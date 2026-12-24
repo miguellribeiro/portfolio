@@ -12,7 +12,7 @@ export default function Breakable({ text }) {
   if (parts.length === 1) return text;
   return parts.map((part, i) => (i % 2
     ? (
-      <span key={i} className="url mono">
+      <span key={i} className="url">
         {part.split('.').map((seg, j) => <Fragment key={j}>{j > 0 && <>.<wbr /></>}{seg}</Fragment>)}
       </span>
     )
