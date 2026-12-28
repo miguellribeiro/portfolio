@@ -2,7 +2,7 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--wine) var(--pink); scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
 body { margin: 0; overflow-x: clip; background: var(--pink); color: var(--wine); font: 400 var(--text)/1.55 var(--font); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
