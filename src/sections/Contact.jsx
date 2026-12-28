@@ -6,7 +6,7 @@ export default function Contact({ id }) {
   const { t } = useI18n();
   return (
     <section id={id} className="contact">
-      <div>
+      <div data-enter="rise">
         <h2>{t('contact.headline')}</h2>
         <p className="lead">{t('contact.subtitle')}</p>
         <ul>
@@ -17,7 +17,7 @@ export default function Contact({ id }) {
           ))}
         </ul>
       </div>
-      <div className="contact__arch"><Illustration name="wave" /></div>
+      <div className="contact__arch" data-enter="rise"><Illustration name="wave" /></div>
     </section>
   );
 }

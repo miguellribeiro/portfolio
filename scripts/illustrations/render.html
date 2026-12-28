@@ -1,21 +1,33 @@
 <!doctype html>
 <!-- Ferramenta de autoria, fora do build. "npm run dev" e abra /scripts/illustrations/render.html?scene=hero:
-     clique na imagem para baixar o WebP e salve em src/illustrations/. Sem ?scene, lista todas. -->
+     clique na imagem para baixar o WebP e salve em src/illustrations/. Sem ?scene, lista todas.
+     A cena "construction" é animada: sai em construction.webp + construction.json. &t=2.5 mostra só aquele instante.
+     &w=540 gera a versão menor, <cena>-sm.webp, para celular. -->
 <meta charset="utf-8" />
 <title>Ilustrações da Manpe</title>
 <body style="margin: 0; background: #ffc4d6; font: 18px system-ui">
 <script type="module">
   import { SCENES, shader } from './scenes.js';
 
-  const AA = 3; // supersampling por eixo
+  const params = new URLSearchParams(location.search);
+  const name = params.get('scene');
+  const AA = Number(params.get('aa')) || 3; // supersampling por eixo
   const TILE = 160; // desenha em blocos para não travar a GPU
-  const name = new URLSearchParams(location.search).get('scene');
+  const PINK = '#FFC4D6'; // --pink: a obra é opaca, sobre a cor da página
+  const CELL = 16; // grade da comparação entre quadros
+  const PAD = 2; // borda extra em volta de cada recorte, para a compressão não vazar do vizinho
 
-  if (!SCENES[name]) {
-    document.body.innerHTML = Object.keys(SCENES).map((n) => `<p><a href="?scene=${n}">${n}</a></p>`).join('');
-  } else {
-    const [w, h] = SCENES[name].size;
-    const canvas = Object.assign(document.createElement('canvas'), { width: w * AA, height: h * AA });
+  const make = (width, height) => Object.assign(document.createElement('canvas'), { width, height });
+  const toWebp = (canvas, quality) => new Promise((r) => { canvas.toBlob(r, 'image/webp', quality); });
+  const offer = (blob, file, content) => {
+    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: file });
+    link.append(content || file);
+    document.body.append(link);
+    return link;
+  };
+
+  function renderer([w, h]) {
+    const canvas = make(w * AA, h * AA);
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
     const program = gl.createProgram();
     [[gl.VERTEX_SHADER, '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}'], [gl.FRAGMENT_SHADER, shader(name)]].forEach(([type, src]) => {
@@ -35,25 +47,132 @@
     gl.uniform2f(gl.getUniformLocation(program, 'R'), canvas.width, canvas.height);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.enable(gl.SCISSOR_TEST);
-    for (let y = 0; y < canvas.height; y += TILE) {
-      for (let x = 0; x < canvas.width; x += TILE) {
-        gl.scissor(x, y, TILE, TILE);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-        gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    return async (time, background) => {
+      gl.uniform1f(gl.getUniformLocation(program, 'T'), time);
+      for (let y = 0; y < canvas.height; y += TILE) {
+        for (let x = 0; x < canvas.width; x += TILE) {
+          gl.scissor(x, y, TILE, TILE);
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+        }
+        await new Promise((r) => { setTimeout(r); });
       }
-      await new Promise((r) => { setTimeout(r); });
+      const out = make(w, h);
+      const ctx = out.getContext('2d', { willReadFrequently: true });
+      if (background) {
+        ctx.fillStyle = background;
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(canvas, 0, 0, w, h);
+      return out;
+    };
+  }
+
+  /** Retângulos (em px) do que mudou em relação ao que já está desenhado. */
+  function changes(shown, next, w, h) {
+    const cols = Math.ceil(w / CELL);
+    const rows = Math.ceil(h / CELL);
+    const hit = new Uint8Array(cols * rows);
+    for (let i = 0; i < next.length; i += 4) {
+      const d = Math.max(Math.abs(next[i] - shown[i]), Math.abs(next[i + 1] - shown[i + 1]), Math.abs(next[i + 2] - shown[i + 2]));
+      if (d > 3) hit[Math.floor((i / 4 % w) / CELL) + cols * Math.floor(i / 4 / w / CELL)] = 1;
     }
-    const out = Object.assign(document.createElement('canvas'), { width: w, height: h });
-    const ctx = out.getContext('2d');
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(canvas, 0, 0, w, h);
-    const blob = await new Promise((r) => { out.toBlob(r, 'image/webp', 0.82); });
-    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${name}.webp` });
-    const img = Object.assign(new Image(), { src: link.href, alt: name });
-    img.style.maxWidth = '100%';
-    link.append(img);
-    document.body.append(link);
+    // Junta as células vizinhas em grupos e devolve a caixa de cada grupo.
+    let boxes = [];
+    for (let start = 0; start < hit.length; start++) {
+      if (!hit[start]) continue;
+      const box = [cols, rows, 0, 0];
+      const queue = [start];
+      hit[start] = 0;
+      while (queue.length) {
+        const c = queue.pop();
+        const x = c % cols;
+        const y = Math.floor(c / cols);
+        box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y);
+        box[2] = Math.max(box[2], x + 1); box[3] = Math.max(box[3], y + 1);
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const n = (y + dy) * cols + x + dx;
+            if (x + dx >= 0 && x + dx < cols && y + dy >= 0 && y + dy < rows && hit[n]) { hit[n] = 0; queue.push(n); }
+          }
+        }
+      }
+      boxes.push(box);
+    }
+    for (let merged = true; merged;) {
+      merged = false;
+      for (let i = 0; i < boxes.length && !merged; i++) {
+        for (let j = i + 1; j < boxes.length && !merged; j++) {
+          const [p, q] = [boxes[i], boxes[j]];
+          if (p[0] < q[2] && q[0] < p[2] && p[1] < q[3] && q[1] < p[3]) {
+            boxes[i] = [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[2], q[2]), Math.max(p[3], q[3])];
+            boxes.splice(j, 1);
+            merged = true;
+          }
+        }
+      }
+    }
+    boxes = boxes.map(([x0, y0, x1, y1]) => [x0 * CELL, y0 * CELL, Math.min(x1 * CELL, w) - x0 * CELL, Math.min(y1 * CELL, h) - y0 * CELL]);
+    return boxes;
+  }
+
+  async function sequence({ size: [w, h], phases }) {
+    const times = [0, ...phases.flatMap((n, p) => Array.from({ length: n }, (_, i) => p + (i + 1) / n))];
+    const draw = renderer([w, h]);
+    const shown = make(w, h).getContext('2d', { willReadFrequently: true });
+    const patches = [];
+    for (const [f, time] of times.entries()) {
+      const frame = await draw(time, PINK);
+      const next = frame.getContext('2d').getImageData(0, 0, w, h).data;
+      const rects = f ? changes(shown.getImageData(0, 0, w, h).data, next, w, h) : [[0, 0, w, h]];
+      for (const [x, y, rw, rh] of rects) {
+        shown.drawImage(frame, x, y, rw, rh, x, y, rw, rh);
+        patches.push({ f, x, y, w: rw, h: rh, frame });
+      }
+      document.title = `${f + 1}/${times.length}`;
+    }
+    // Empacota os recortes em prateleiras, dos mais altos para os mais baixos.
+    const width = 2048;
+    let [sx, sy, shelf] = [0, 0, 0];
+    for (const p of [...patches].sort((a, b) => b.h - a.h)) {
+      if (sx + p.w + PAD * 2 > width) { sx = 0; sy += shelf; shelf = 0; }
+      Object.assign(p, { sx: sx + PAD, sy: sy + PAD });
+      sx += p.w + PAD * 2;
+      shelf = Math.max(shelf, p.h + PAD * 2);
+    }
+    const atlas = make(width, sy + shelf);
+    const ctx = atlas.getContext('2d');
+    ctx.fillStyle = PINK;
+    ctx.fillRect(0, 0, width, atlas.height);
+    patches.forEach((p) => ctx.drawImage(p.frame, p.x - PAD, p.y - PAD, p.w + PAD * 2, p.h + PAD * 2, p.sx - PAD, p.sy - PAD, p.w + PAD * 2, p.h + PAD * 2));
+    const frames = times.map((_, f) => patches.filter((p) => p.f === f).map((p) => [p.sx, p.sy, p.x, p.y, p.w, p.h]));
+    return { atlas, json: JSON.stringify({ size: [w, h], phases, frames }) };
+  }
+
+  const scene = SCENES[name];
+  if (!scene) {
+    document.body.innerHTML = Object.keys(SCENES).map((n) => `<p><a href="?scene=${n}">${n}</a></p>`).join('');
+  } else if (scene.phases && !params.has('t')) {
+    const { atlas, json } = await sequence(scene);
+    const blob = await toWebp(atlas, Number(params.get('q')) || 0.8);
+    offer(blob, `${name}.webp`);
+    document.body.append(' ');
+    offer(new Blob([json], { type: 'application/json' }), `${name}.json`);
     window.RENDERED = blob; // para automação
+    window.FRAMES = json;
+  } else {
+    const [w, h] = scene.size;
+    const width = Number(params.get('w')) || w;
+    const file = `${name}${width === w ? '' : '-sm'}.webp`;
+    const canvas = await renderer([width, Math.round(h * width / w)])(Number(params.get('t')) || 0);
+    const blob = await toWebp(canvas, 0.82);
+    const img = Object.assign(new Image(), { src: URL.createObjectURL(blob), alt: name });
+    img.style.maxWidth = '100%';
+    offer(blob, file, img);
+    window.RENDERED = blob;
   }
 </script>
 </body>

@@ -12,14 +12,14 @@ export default function Projects({ id }) {
   return (
     <section id={id} className="projects">
       <div className="projects__inner">
-        <div className="projects__head">
+        <div className="projects__head" data-enter="rise">
           <h2>{t('projects.title')}</h2>
           <p className="lead">{t('projects.subtitle')}</p>
         </div>
-        <LogoDoors className="projects__doors" images={projects.map((p) => ({ src: cover(p), alt: t(`projects.items.${p.id}.alt`) }))} />
+        <LogoDoors className="projects__doors" data-enter="settle" images={projects.map((p) => ({ src: cover(p), alt: t(`projects.items.${p.id}.alt`) }))} />
         <div className="projects__list">
           {projects.map((p) => (
-            <article key={p.id}>
+            <article key={p.id} data-enter="rise">
               <h3>{t(`projects.items.${p.id}.title`)}</h3>
               <p>{t(`projects.items.${p.id}.description`)}</p>
               <p className="projects__meta">

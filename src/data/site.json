@@ -97,22 +97,48 @@
           {
             "id": "essencial",
             "highlight": false,
-            "inherits": false
+            "inherits": false,
+            "features": [
+              "pagina",
+              "secoes",
+              "manutencao",
+              "hospedagem",
+              "resposta48"
+            ]
           },
           {
             "id": "profissional",
             "highlight": true,
-            "inherits": true
+            "inherits": true,
+            "features": [
+              "paginas",
+              "carrinho",
+              "dominio",
+              "resposta24"
+            ]
           },
           {
             "id": "premium",
             "highlight": false,
-            "inherits": true
+            "inherits": true,
+            "features": [
+              "registro",
+              "multiplas",
+              "prioridade",
+              "recursos",
+              "api",
+              "resposta12"
+            ]
           },
           {
             "id": "premiumPainel",
             "highlight": false,
-            "inherits": true
+            "inherits": true,
+            "features": [
+              "painel",
+              "produtos",
+              "estatisticas"
+            ]
           }
         ]
       },
@@ -125,21 +151,158 @@
           {
             "id": "essencial",
             "highlight": false,
-            "inherits": false
+            "inherits": false,
+            "features": [
+              "auditoria",
+              "funcionalidades",
+              "manutencao",
+              "hospedagemSistemas",
+              "resposta48"
+            ]
           },
           {
             "id": "profissional",
             "highlight": true,
-            "inherits": true
+            "inherits": true,
+            "features": [
+              "importacoes",
+              "modulos",
+              "notificacoes",
+              "mensageria",
+              "dominio",
+              "resposta24"
+            ]
           },
           {
             "id": "premium",
             "highlight": false,
-            "inherits": true
+            "inherits": true,
+            "features": [
+              "apis",
+              "webhooks",
+              "staging",
+              "dashboards",
+              "registroSistemas",
+              "prioridade",
+              "resposta12"
+            ]
           }
         ]
       }
     ],
+    "features": {
+      "pagina": {
+        "theme": "site",
+        "group": "paginas"
+      },
+      "secoes": {
+        "theme": "site"
+      },
+      "manutencao": {
+        "theme": "care"
+      },
+      "hospedagem": {
+        "theme": "web"
+      },
+      "resposta48": {
+        "theme": "care",
+        "icon": "resposta",
+        "group": "resposta"
+      },
+      "paginas": {
+        "theme": "site",
+        "group": "paginas"
+      },
+      "carrinho": {
+        "theme": "shop"
+      },
+      "dominio": {
+        "theme": "web"
+      },
+      "resposta24": {
+        "theme": "care",
+        "icon": "resposta",
+        "group": "resposta"
+      },
+      "registro": {
+        "theme": "web"
+      },
+      "multiplas": {
+        "theme": "site",
+        "group": "paginas"
+      },
+      "prioridade": {
+        "theme": "care"
+      },
+      "recursos": {
+        "theme": "site"
+      },
+      "api": {
+        "theme": "shop"
+      },
+      "resposta12": {
+        "theme": "care",
+        "icon": "resposta",
+        "group": "resposta"
+      },
+      "painel": {
+        "theme": "shop"
+      },
+      "produtos": {
+        "theme": "shop"
+      },
+      "estatisticas": {
+        "theme": "shop"
+      },
+      "auditoria": {
+        "theme": "care",
+        "icon": "registro"
+      },
+      "funcionalidades": {
+        "theme": "site",
+        "icon": "secoes"
+      },
+      "hospedagemSistemas": {
+        "theme": "web",
+        "icon": "hospedagem"
+      },
+      "importacoes": {
+        "theme": "shop",
+        "icon": "paginas"
+      },
+      "modulos": {
+        "theme": "site",
+        "icon": "recursos"
+      },
+      "notificacoes": {
+        "theme": "care",
+        "icon": "prioridade"
+      },
+      "mensageria": {
+        "theme": "shop",
+        "icon": "api"
+      },
+      "apis": {
+        "theme": "shop",
+        "icon": "api"
+      },
+      "webhooks": {
+        "theme": "web",
+        "icon": "api"
+      },
+      "staging": {
+        "theme": "web",
+        "icon": "hospedagem"
+      },
+      "dashboards": {
+        "theme": "shop",
+        "icon": "estatisticas"
+      },
+      "registroSistemas": {
+        "theme": "web",
+        "icon": "registro"
+      }
+    },
     "trust": [
       "noSetup",
       "noLockIn",

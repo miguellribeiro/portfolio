@@ -11,6 +11,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SPLASH } from './splash-html.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (p) => JSON.parse(readFileSync(resolve(root, p), 'utf8'));
@@ -120,7 +121,8 @@ function render(html, code, data) {
   if (!html.includes(MARK)) throw new Error(`[seo-heads] marcador ${MARK} ausente no index.html`);
   return html
     .replace(/<html lang="[^"]*"/, `<html lang="${code}"`)
-    .replace(MARK, renderHead(code, data));
+    .replace(MARK, renderHead(code, data))
+    .replace('<!--splash-->', () => SPLASH);
 }
 
 /** Idioma pelo caminho da URL (dev server): "/en/..." → "en". */

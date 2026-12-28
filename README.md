@@ -83,6 +83,7 @@ portfolio/
 │  └─ projects/<project-id>/      # capa de cada projeto
 ├─ scripts/
 │  ├─ seo-heads.js                # <head> por idioma no build
+│  ├─ splash-html.js              # logo sendo escrita na abertura
 │  └─ illustrations/              # gerador das ilustrações 3D (fora do build)
 ├─ src/
 │  ├─ data/
@@ -91,7 +92,7 @@ portfolio/
 │  │  └─ locales/{pt-BR,es,en}.json
 │  ├─ engine/                     # registry, PageRenderer, validação, tipos, channels (links), region (preços)
 │  ├─ i18n/                       # provider + hook useI18n
-│  ├─ illustrations/              # camada de desenhos: Illustration, LogoDoors, geometria da logo e os WebP
+│  ├─ illustrations/              # camada de desenhos: Illustration, Construction, LogoDoors, geometria da logo e os WebP
 │  ├─ components/                 # Header, Wordmark, ListSelect/LanguageSelect/RegionSelect, Flag, Breakable
 │  ├─ sections/                   # um componente por tipo de seção
 │  ├─ tokens.css                  # tokens visuais (único lugar para paleta, véus, escalas e enquadramento)
@@ -139,12 +140,16 @@ Todos os planos são **mensais, pré-pagos, sem taxa de adesão**. Estrutura em 
 | Chave | O que faz |
 |---|---|
 | `categories[]` | `{ id, priceKey, plans[], hidden?, notice? }`. `hidden: true` tira a categoria da página sem apagar planos e preços; com `notice: true`, um convite entra no lugar |
-| `categories[].plans[]` | `{ id, highlight, inherits }` — `highlight` = "Recomendado"; `inherits` = "Tudo do anterior +". Até 4 por categoria (um prédio para cada) |
+| `categories[].plans[]` | `{ id, highlight, inherits, features[] }` — `highlight` = "Recomendado"; `inherits` = "Tudo do <plano anterior>, mais:"; `features` = ids dos itens, na ordem. Até 4 por categoria (um prédio para cada) |
+| `features` | itens dos planos, pelo id: `{ theme, icon?, group? }`. `theme` = assunto e cor da pecinha (`site`, `web`, `shop`, `care`); `icon` = arquivo em `illustrations/icons/` (padrão: o id); itens do mesmo `group` se substituem (até 5 páginas → múltiplas páginas) e o antigo sai da linha de herdados |
 | `trust` | ids das garantias → `plans.trust.<id>` |
 | `disclaimer` | `true` exibe `plans.disclaimer` ao lado do FAQ |
 | `faq` | ids das perguntas → `plans.faq.<id>.{q,a}` |
 
-Textos: `plans.categories.<cat>.{label, plans.<id>.{name, audience, features[]}, notice}`.
+Textos: `plans.categories.<cat>.{label, plans.<id>.{name, audience}, notice}` e `plans.features.<id>.{title, detail?}`.
+**Item novo:** id em `features` e no plano (`site.json`), `title` nos 3 idiomas e, se nenhum ícone servir, um novo (6.3).
+Os itens de `systems` (categoria oculta) reaproveitam os ícones existentes: desenhe os próprios antes de reativá-la.
+A lista abre sozinha no computador e no plano recomendado; no celular, os outros mostram só os ícones até o toque.
 O botão abre o WhatsApp com `contact.planMessage` (`{category}`, `{plan}`, `{price}` = preço regional formatado).
 
 ### 5.3.1 Preços por região (`site.json → pricing`)
@@ -219,11 +224,15 @@ Fonte única de paleta, véus (degradês atrás dos desenhos), escalas de texto,
 | `--pink-light` | `#FFE1EA` | fundo de Planos e Contato, realces |
 | `--wine` | `#3B1023` | texto, botões, seção Projetos, rodapé |
 | `--amber` | `#FFB81C` | olhos da logo, plano recomendado, arco do contato |
+| `--tile-site`, `--tile-web`, `--tile-shop`, `--tile-care` | branco, `#FFCDB2`, `#FFD873`, `#FF9DBB` | fundo dos ícones dos planos: páginas, domínio, vendas e atendimento |
 
 O verde das árvores existe só dentro das ilustrações. Todo texto tem contraste de pelo menos 4,5:1.
 
 **Cortes de tela:** 900px (composição de celular e tablet em pé) e 1280px. Variáveis CSS não funcionam em media query,
 então o 900 se repete em `tokens.css`, `styles.css`, `src/engine/breakpoints.js` e no preload do hero em `index.html`.
+
+**Diferenciais (`sections/Services.jsx`):** um prédio, com Front-end e Back-end como cômodos e Segurança como fundação. Cada bloco tem a sua cor e a sua
+grade em `styles.css` (`.service--<id>`), com um arranjo próprio até 600px. Serviço novo precisa de uma regra ali e de `name` e `points` nos três locales.
 
 ### 6.2 Tipografia
 **Albert Sans** variável: 800 nos títulos, 700 nos botões, 500 na navegação, 400 no texto. O subset latin tem `<link rel="preload">`,
@@ -232,18 +241,42 @@ Ao trocar a fonte: import em `main.jsx`, `--font` em `tokens.css`, preload em `i
 
 ### 6.3 Ilustrações (`src/illustrations/`)
 - `<Illustration name="hero" compact="hero-mobile" priority />`: imagem decorativa com espaço reservado. `compact` troca a
-  composição até 900px; `priority` é só para a primeira dobra (as outras carregam sob demanda).
+  composição até 900px; `priority` é só para a primeira dobra, que baixa antes das outras.
+- `<nome>-sm.webp`: versão menor, para telas de até 600px (`PHONE`). O `Illustration` usa sozinho se ela estiver em `SIZES`.
+  Refez um desenho? Refaça a menor também: `render.html?scene=<nome>&w=660` (serviços) ou `&w=540` (planos).
 - `<LogoDoors images={[...]} />`: o m gigante com uma imagem em cada vão.
 - `logo.js`: geometria da logo, usada também por `components/Wordmark.jsx`.
-- Nomes por convenção: serviço = id em `site.json → services`; etapas = `step-1` a `step-4`; planos = `plan-1` a `plan-4`.
+- `<Construction />`: a obra de "Como funciona", uma animação de 51 quadros. `construction.webp` guarda o primeiro quadro inteiro e só os
+  pedaços que mudam nos seguintes; `construction.json` diz onde cada um entra. O fundo é o `--pink`: se a cor mudar, gere de novo.
+- Nomes por convenção: serviço = id em `site.json → services`; planos = `plan-1` a `plan-4`;
+  itens dos planos = `icons/<id>.webp` (192 px, cenas em `ICONS`, no fim de `scenes.js`; não passam por `SIZES`).
 
 **Editar ou criar um desenho:** as cenas são 3D, descritas em `scripts/illustrations/scenes.js` (sem arquivo ou licença de terceiros).
 Rode `npm run dev`, abra `/scripts/illustrations/render.html?scene=<nome>`, clique na imagem para baixar o WebP e salve em
 `src/illustrations/`. Cena nova também entra em `SIZES`, no `Illustration.jsx`.
+A cena `construction` baixa dois arquivos (WebP e JSON) e leva uns 2 minutos; com `&t=2.5` ela mostra só aquele instante (0 a 4, uma unidade por etapa).
 
 ### 6.4 Movimento
-O prédio do hero assenta uma vez ao abrir, e em "Como funciona" a obra troca de fase conforme a etapa que cruza o meio da tela.
-Com `prefers-reduced-motion`, tudo troca sem animação.
+**Abertura (`scripts/splash-html.js`, `engine/splash.js`):** a logo flutua do centro até o cabeçalho enquanto as imagens da página inteira baixam.
+
+- **Primeira visita:** o m é escrito, vira o rosto, pisca, e "anpe" é escrito ao lado (cerca de 4,4 s).
+- **Visitas seguintes** (`localStorage` → `portfolio.seen`): a logo já aparece pronta, só pisca e flutua (cerca de 2,4 s).
+- Em conexão lenta espera as imagens por até 3,5 s; o que faltar segue baixando.
+- Não roda na troca de idioma nem com `prefers-reduced-motion`.
+
+Ela começa antes do JS: a marcação entra no `index.html` pelo marcador `<!--splash-->`, com o início e a duração de cada traço.
+Para rever a completa, apague `portfolio.seen` ou abra uma janela anônima.
+
+O prédio do hero assenta uma vez, no fim da abertura. Nas outras seções, os elementos com `data-enter` entram uma vez, ao chegar na tela:
+`rise` (texto e cartões sobem) ou `settle` (desenhos assentam). `engine/entrance.js` percebe a chegada e `styles.css` faz o movimento;
+os que chegam juntos entram em sequência, e cada desenho espera a própria imagem ficar pronta. Elemento novo: basta o atributo, mas não em algo com `display: contents`. Fundos coloridos e a obra de "Como funciona" não usam.
+
+"Como funciona" é um scrollytelling (`sections/Process.jsx`): a tela prende, a rolagem constrói o m quadro a quadro e o texto troca
+junto com a etapa da obra. Cada etapa anda em 72% do seu trecho (`BUILD`) e espera a leitura no resto; "Você recebe" entra na metade (`RECEIVE`).
+Quem para nela além do tempo de ler o texto visível (`READ_MS` por palavra + `SLACK_MS`) recebe, uma vez por visita, a dica de rolagem no pé da tela
+(`components/ScrollHint.jsx`: dedo em telas de toque, mouse no computador). Rolar faz a dica sumir.
+O tamanho do trecho é `--story-step`, em `tokens.css`. O número de etapas é fixo em quatro, porque a animação tem quatro fases.
+Com `prefers-reduced-motion` ou em telas de até 480px de altura (`STATIC_STORY`, em `breakpoints.js`), as etapas viram uma lista comum, cada uma com o seu desenho.
 
 ### 6.5 Logo
 `components/Wordmark.jsx` (palavra), `public/favicon.svg` (símbolo sem olhos e de hastes grossas, para menos de 40px),

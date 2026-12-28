@@ -11,10 +11,15 @@
   --amber: #FFB81C;
   --white: #FFFFFF;
 
+  /* Itens dos planos: uma cor por assunto (site.json → plansConfig.features.<id>.theme) */
+  --tile-site: var(--white);
+  --tile-web: #FFCDB2;
+  --tile-shop: #FFD873;
+  --tile-care: #FF9DBB;
+
   /* Véus: transições de fundo que passam por trás das ilustrações */
   --veil-plans: linear-gradient(var(--pink), var(--pink-light) 45%);
   --veil-contact: linear-gradient(var(--pink-light), var(--pink));
-  --veil-stage: linear-gradient(var(--pink) 88%, transparent);
   --shadow-pop: 0 20px 44px -18px rgb(59 16 35 / .5);
   --line: rgb(59 16 35 / .22);
 
@@ -27,6 +32,7 @@
   --text-h2: clamp(34px, 4vw, 64px);
   --text-h3: clamp(23px, 1.9vw, 30px);
   --text-step: clamp(27px, 2.5vw, 40px);
+  --text-room: var(--text-step);
   --text-price: clamp(30px, 2.7vw, 42px);
   --text-closing: clamp(38px, 5.2vw, 84px);
 
@@ -37,18 +43,22 @@
   --header-h: 80px;
   --radius-btn: 26px;
   --radius-sign: 60px;
+  --radius-room: 48px;
   --bar: 12px;
+  --splash-w: min(62vw, 400px); /* logo na abertura */
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-settle: cubic-bezier(.2, 1.25, .4, 1); /* passa um pouco do ponto e volta: peça que assenta */
 
   /* Ilustrações: largura e deslocamento dentro da coluna de cada seção */
   --art-hero-w: 122%;
   --art-hero-x: -8%;
-  --art-stage-top: 88px;
-  --art-stage-h: min(calc(100svh - 110px), 760px);
-  --art-stage-w: 108%;
-  --art-stage-y: -8%;
-  --art-plan-w: 124%;
-  --art-plan-margin: 0 -12% -7%;
+  --art-service-w: 138%; /* corta a margem transparente: o desenho ocupa a coluna inteira */
+  --art-service-margin: -26% -12% -15% -26%;
+  --art-story-h: min(100%, 800px);
+  --art-story-x: -5%;
+  --story-step: 90svh; /* rolagem de cada etapa em "Como funciona" */
+  --art-plan-w: 112%;
+  --art-plan-margin: 0 -6% -6%;
   --art-wave-w: 210%;
   --art-wave-x: -56%;
   --art-wave-y: 9%;
@@ -67,12 +77,13 @@
 @media (max-width: 900px) {
   :root {
     --text: 17px;
+    --text-room: clamp(22px, 6.6vw, 34px);
     --header-h: 68px;
     --art-hero-w: 100%;
     --art-hero-x: 0;
-    --art-stage-top: 68px;
-    --art-stage-h: max(40svh, 270px);
-    --art-plan-w: 190px;
+    --art-story-h: 84vw;
+    --story-step: 80svh;
+    --art-plan-w: 170px;
     --art-plan-margin: 0 -20px;
   }
 }

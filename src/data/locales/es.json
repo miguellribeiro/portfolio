@@ -21,15 +21,28 @@
     "items": {
       "frontend": {
         "name": "Front-end y UX",
-        "description": "Creación de interfaces dinámicas y responsivas, con foco en la usabilidad y el rendimiento."
+        "points": [
+          "Interfaces dinámicas y responsivas",
+          "Foco en la usabilidad",
+          "Rendimiento"
+        ]
       },
       "backend": {
         "name": "Back-end y Arquitectura",
-        "description": "Desarrollo de APIs robustas, arquitectura de bases de datos y lógica de negocio escalable."
+        "points": [
+          "APIs robustas",
+          "Arquitectura de bases de datos",
+          "Lógica de negocio escalable"
+        ]
       },
       "security": {
         "name": "Seguridad y Liderazgo Técnico",
-        "description": "Gobernanza de datos, cifrado de extremo a extremo, metodologías ágiles (Scrum) y gestión de equipos de desarrollo."
+        "points": [
+          "Gobernanza de datos",
+          "Cifrado de extremo a extremo",
+          "Metodologías ágiles (Scrum)",
+          "Gestión de equipos de desarrollo"
+        ]
       }
     }
   },
@@ -67,6 +80,10 @@
     "title": "Cómo funciona",
     "subtitle": "Un proceso simple y transparente, desde el primer contacto hasta la evolución continua.",
     "receive": "Qué recibes",
+    "hint": {
+      "touch": "Desliza para continuar",
+      "mouse": "Desplázate para continuar"
+    },
     "steps": {
       "conversa": {
         "title": "Conversación",
@@ -96,7 +113,108 @@
     "included": "Qué incluye",
     "period": "/mes",
     "highlight": "Recomendado",
-    "everything": "Todo lo anterior +",
+    "everything": "Todo lo del {plan}, más:",
+    "features": {
+      "pagina": {
+        "title": "Página única"
+      },
+      "secoes": {
+        "title": "Secciones básicas"
+      },
+      "manutencao": {
+        "title": "Mantenimiento bajo demanda"
+      },
+      "hospedagem": {
+        "title": "Hosting y dominio incluidos",
+        "detail": "Subdominio Manpe, ej.: tunegocio.manpestudio.com.br"
+      },
+      "resposta48": {
+        "title": "Respuesta en hasta 48 h"
+      },
+      "paginas": {
+        "title": "Hasta 5 páginas",
+        "detail": "Con navegación"
+      },
+      "carrinho": {
+        "title": "Carrito y pedidos",
+        "detail": "Por contacto (WhatsApp)"
+      },
+      "dominio": {
+        "title": "Uso de tu propio dominio"
+      },
+      "resposta24": {
+        "title": "Respuesta en hasta 24 h"
+      },
+      "registro": {
+        "title": "Registro y gestión de dominio incluidos",
+        "detail": "Nos ocupamos de la burocracia técnica, la renovación anual y el DNS. El dominio se registra a tu nombre"
+      },
+      "multiplas": {
+        "title": "Múltiples páginas",
+        "detail": "Sujeto a análisis de alcance"
+      },
+      "prioridade": {
+        "title": "Mayor prioridad en los cambios"
+      },
+      "recursos": {
+        "title": "Recursos personalizados"
+      },
+      "api": {
+        "title": "Integración de API externa",
+        "detail": "Para el carrito"
+      },
+      "resposta12": {
+        "title": "Respuesta en hasta 12 h"
+      },
+      "painel": {
+        "title": "Panel de gestión",
+        "detail": "Con inicio de sesión seguro"
+      },
+      "produtos": {
+        "title": "Registro de productos y galería"
+      },
+      "estatisticas": {
+        "title": "Estadísticas",
+        "detail": "De visitas y del carrito"
+      },
+      "auditoria": {
+        "title": "Auditoría, seguridad y gestión de usuarios"
+      },
+      "funcionalidades": {
+        "title": "Funcionalidades básicas"
+      },
+      "hospedagemSistemas": {
+        "title": "Hosting y dominio incluidos",
+        "detail": "Subdominio Manpe"
+      },
+      "importacoes": {
+        "title": "Importaciones y exportaciones"
+      },
+      "modulos": {
+        "title": "Módulos personalizados"
+      },
+      "notificacoes": {
+        "title": "Sistema de notificaciones"
+      },
+      "mensageria": {
+        "title": "Mensajería"
+      },
+      "apis": {
+        "title": "APIs dedicadas"
+      },
+      "webhooks": {
+        "title": "Integración de webhooks"
+      },
+      "staging": {
+        "title": "Entorno de staging"
+      },
+      "dashboards": {
+        "title": "Dashboards personalizados"
+      },
+      "registroSistemas": {
+        "title": "Registro y gestión de dominio incluidos"
+      }
+    },
     "currencyNote": "Valores en {currency}. Pago con tarjeta internacional o Pix/boleto (Brasil).",
     "trustLabel": "Garantías",
     "trust": {
@@ -112,45 +230,19 @@
         "plans": {
           "essencial": {
             "name": "Esencial",
-            "audience": "Para tener presencia online con una página simple y profesional.",
-            "features": [
-              "Página única",
-              "Secciones básicas",
-              "Mantenimiento bajo demanda",
-              "Hosting y dominio incluidos (subdominio Manpe, ej.: tunegocio.manpestudio.com.br)",
-              "Respuesta en hasta 48 h"
-            ]
+            "audience": "Para tener presencia online con una página simple y profesional."
           },
           "profissional": {
             "name": "Profesional",
-            "audience": "Para negocios que quieren presentar sus servicios y recibir pedidos por WhatsApp.",
-            "features": [
-              "Hasta 5 páginas con navegación",
-              "Carrito y pedidos por contacto (WhatsApp)",
-              "Uso de tu propio dominio",
-              "Respuesta en hasta 24 h"
-            ]
+            "audience": "Para negocios que quieren presentar sus servicios y recibir pedidos por WhatsApp."
           },
           "premium": {
             "name": "Premium",
-            "audience": "Para marcas que necesitan más páginas, recursos a medida y prioridad.",
-            "features": [
-              "Registro y gestión de dominio incluidos — nos ocupamos de la burocracia técnica, la renovación anual y el DNS (dominio registrado a tu nombre)",
-              "Múltiples páginas (sujeto a análisis de alcance)",
-              "Mayor prioridad en los cambios",
-              "Recursos personalizados",
-              "Integración de API externa para el carrito",
-              "Respuesta en hasta 12 h"
-            ]
+            "audience": "Para marcas que necesitan más páginas, recursos a medida y prioridad."
           },
           "premiumPainel": {
             "name": "Premium + Panel",
-            "audience": "Para gestionar productos y galería y seguir los resultados con autonomía.",
-            "features": [
-              "Panel de gestión con inicio de sesión seguro",
-              "Registro de productos y galería",
-              "Estadísticas de visitas y del carrito"
-            ]
+            "audience": "Para gestionar productos y galería y seguir los resultados con autonomía."
           }
         }
       },
@@ -165,39 +257,15 @@
         "plans": {
           "essencial": {
             "name": "Esencial",
-            "audience": "Para digitalizar procesos internos con seguridad y control de acceso.",
-            "features": [
-              "Auditoría, seguridad y gestión de usuarios",
-              "Funcionalidades básicas",
-              "Mantenimiento bajo demanda",
-              "Hosting y dominio incluidos (subdominio Manpe)",
-              "Respuesta en hasta 48 h"
-            ]
+            "audience": "Para digitalizar procesos internos con seguridad y control de acceso."
           },
           "profissional": {
             "name": "Profesional",
-            "audience": "Para operaciones que necesitan módulos a medida, notificaciones e intercambio de datos.",
-            "features": [
-              "Importaciones y exportaciones",
-              "Módulos personalizados",
-              "Sistema de notificaciones",
-              "Mensajería",
-              "Uso de tu propio dominio",
-              "Respuesta en hasta 24 h"
-            ]
+            "audience": "Para operaciones que necesitan módulos a medida, notificaciones e intercambio de datos."
           },
           "premium": {
             "name": "Premium",
-            "audience": "Para empresas que exigen APIs, integraciones y entornos dedicados.",
-            "features": [
-              "APIs dedicadas",
-              "Integración de webhooks",
-              "Entorno de staging",
-              "Dashboards personalizados",
-              "Registro y gestión de dominio incluidos",
-              "Mayor prioridad en los cambios",
-              "Respuesta en hasta 12 h"
-            ]
+            "audience": "Para empresas que exigen APIs, integraciones y entornos dedicados."
           }
         }
       }

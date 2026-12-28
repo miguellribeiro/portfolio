@@ -5,11 +5,11 @@ const W = 75.2; // capa 16:10 com a altura do vão
 const H = 47;
 
 /** O m gigante com uma imagem em cada vão. images: [{ src, alt }]; só as duas primeiras cabem. */
-export default function LogoDoors({ images, className }) {
+export default function LogoDoors({ images, ...props }) {
   const uid = useId();
   const shown = images.slice(0, LOGO_DOORS.length);
   return (
-    <svg className={className} viewBox="0 0 112 58" role="img" aria-label={shown.map((x) => x.alt).join('. ')}>
+    <svg {...props} viewBox="0 0 112 58" role="img" aria-label={shown.map((x) => x.alt).join('. ')}>
       {shown.map((x, i) => (
         <g key={x.src}>
           <clipPath id={`${uid}${i}`}><path d={LOGO_DOORS[i].d} /></clipPath>

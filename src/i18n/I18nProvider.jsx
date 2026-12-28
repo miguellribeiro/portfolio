@@ -48,6 +48,11 @@ export function redirectLegacyLang() {
   return true;
 }
 
+/** A página abriu por uma troca de idioma? (válido até restoreLangScroll limpar a marca) */
+export function isLangSwitch() {
+  try { return sessionStorage.getItem(SCROLL_KEY) !== null; } catch { return false; }
+}
+
 /** Restaura a rolagem após trocar de idioma (navegação de página inteira). */
 export function restoreLangScroll() {
   let y = null;

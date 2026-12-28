@@ -21,15 +21,28 @@
     "items": {
       "frontend": {
         "name": "Front-end & UX",
-        "description": "Dynamic, responsive interfaces built for usability and performance."
+        "points": [
+          "Dynamic, responsive interfaces",
+          "Built for usability",
+          "Performance"
+        ]
       },
       "backend": {
         "name": "Back-end & Architecture",
-        "description": "Robust APIs, database architecture and scalable business logic."
+        "points": [
+          "Robust APIs",
+          "Database architecture",
+          "Scalable business logic"
+        ]
       },
       "security": {
         "name": "Security & Technical Leadership",
-        "description": "Data governance, end-to-end encryption, agile methodologies (Scrum) and development team management."
+        "points": [
+          "Data governance",
+          "End-to-end encryption",
+          "Agile methodologies (Scrum)",
+          "Development team management"
+        ]
       }
     }
   },
@@ -67,6 +80,10 @@
     "title": "How it works",
     "subtitle": "A simple, transparent process — from the first conversation to continuous improvement.",
     "receive": "What you get",
+    "hint": {
+      "touch": "Swipe up to continue",
+      "mouse": "Scroll to continue"
+    },
     "steps": {
       "conversa": {
         "title": "Conversation",
@@ -96,7 +113,108 @@
     "included": "What's included",
     "period": "/mo",
     "highlight": "Recommended",
-    "everything": "Everything above +",
+    "everything": "Everything in {plan}, plus:",
+    "features": {
+      "pagina": {
+        "title": "Single page"
+      },
+      "secoes": {
+        "title": "Basic sections"
+      },
+      "manutencao": {
+        "title": "On-demand maintenance"
+      },
+      "hospedagem": {
+        "title": "Hosting and domain included",
+        "detail": "Manpe subdomain, e.g. yourbusiness.manpestudio.com.br"
+      },
+      "resposta48": {
+        "title": "Response within 48 h"
+      },
+      "paginas": {
+        "title": "Up to 5 pages",
+        "detail": "With navigation"
+      },
+      "carrinho": {
+        "title": "Cart and orders",
+        "detail": "Via contact (WhatsApp)"
+      },
+      "dominio": {
+        "title": "Use your own domain"
+      },
+      "resposta24": {
+        "title": "Response within 24 h"
+      },
+      "registro": {
+        "title": "Domain registration and management included",
+        "detail": "We handle the technical paperwork, yearly renewal and DNS. The domain is registered in your name"
+      },
+      "multiplas": {
+        "title": "Multiple pages",
+        "detail": "Subject to scope review"
+      },
+      "prioridade": {
+        "title": "Higher priority on changes"
+      },
+      "recursos": {
+        "title": "Custom features"
+      },
+      "api": {
+        "title": "External API integration",
+        "detail": "For the cart"
+      },
+      "resposta12": {
+        "title": "Response within 12 h"
+      },
+      "painel": {
+        "title": "Management dashboard",
+        "detail": "With secure login"
+      },
+      "produtos": {
+        "title": "Product catalog and gallery"
+      },
+      "estatisticas": {
+        "title": "Analytics",
+        "detail": "Traffic and cart"
+      },
+      "auditoria": {
+        "title": "Auditing, security and user management"
+      },
+      "funcionalidades": {
+        "title": "Core features"
+      },
+      "hospedagemSistemas": {
+        "title": "Hosting and domain included",
+        "detail": "Manpe subdomain"
+      },
+      "importacoes": {
+        "title": "Imports and exports"
+      },
+      "modulos": {
+        "title": "Custom modules"
+      },
+      "notificacoes": {
+        "title": "Notification system"
+      },
+      "mensageria": {
+        "title": "Messaging"
+      },
+      "apis": {
+        "title": "Dedicated APIs"
+      },
+      "webhooks": {
+        "title": "Webhook integration"
+      },
+      "staging": {
+        "title": "Staging environment"
+      },
+      "dashboards": {
+        "title": "Custom dashboards"
+      },
+      "registroSistemas": {
+        "title": "Domain registration and management included"
+      }
+    },
     "currencyNote": "Prices in {currency}. Payment by international card or Pix/boleto (Brazil).",
     "trustLabel": "Guarantees",
     "trust": {
@@ -112,45 +230,19 @@
         "plans": {
           "essencial": {
             "name": "Essential",
-            "audience": "To establish an online presence with a simple, professional page.",
-            "features": [
-              "Single page",
-              "Basic sections",
-              "On-demand maintenance",
-              "Hosting and domain included (Manpe subdomain, e.g. yourbusiness.manpestudio.com.br)",
-              "Response within 48 h"
-            ]
+            "audience": "To establish an online presence with a simple, professional page."
           },
           "profissional": {
             "name": "Professional",
-            "audience": "For businesses that want to showcase services and take orders via WhatsApp.",
-            "features": [
-              "Up to 5 pages with navigation",
-              "Cart and orders via contact (WhatsApp)",
-              "Use your own domain",
-              "Response within 24 h"
-            ]
+            "audience": "For businesses that want to showcase services and take orders via WhatsApp."
           },
           "premium": {
             "name": "Premium",
-            "audience": "For brands that need more pages, custom features and priority.",
-            "features": [
-              "Domain registration and management included — we handle the technical paperwork, yearly renewal and DNS (domain registered in your name)",
-              "Multiple pages (subject to scope review)",
-              "Higher priority on changes",
-              "Custom features",
-              "External API integration for the cart",
-              "Response within 12 h"
-            ]
+            "audience": "For brands that need more pages, custom features and priority."
           },
           "premiumPainel": {
             "name": "Premium + Dashboard",
-            "audience": "To manage products and gallery and track results on your own.",
-            "features": [
-              "Management dashboard with secure login",
-              "Product catalog and gallery",
-              "Traffic and cart analytics"
-            ]
+            "audience": "To manage products and gallery and track results on your own."
           }
         }
       },
@@ -165,39 +257,15 @@
         "plans": {
           "essencial": {
             "name": "Essential",
-            "audience": "To digitize internal processes with security and access control.",
-            "features": [
-              "Auditing, security and user management",
-              "Core features",
-              "On-demand maintenance",
-              "Hosting and domain included (Manpe subdomain)",
-              "Response within 48 h"
-            ]
+            "audience": "To digitize internal processes with security and access control."
           },
           "profissional": {
             "name": "Professional",
-            "audience": "For operations that need custom modules, notifications and data exchange.",
-            "features": [
-              "Imports and exports",
-              "Custom modules",
-              "Notification system",
-              "Messaging",
-              "Use your own domain",
-              "Response within 24 h"
-            ]
+            "audience": "For operations that need custom modules, notifications and data exchange."
           },
           "premium": {
             "name": "Premium",
-            "audience": "For companies that require APIs, integrations and dedicated environments.",
-            "features": [
-              "Dedicated APIs",
-              "Webhook integration",
-              "Staging environment",
-              "Custom dashboards",
-              "Domain registration and management included",
-              "Higher priority on changes",
-              "Response within 12 h"
-            ]
+            "audience": "For companies that require APIs, integrations and dedicated environments."
           }
         }
       }

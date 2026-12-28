@@ -12,10 +12,16 @@
  * @property {string} type     Chave do registry (hero, services, projects, process, plans, contact, footer)
  * @property {boolean} enabled Se false, não é renderizada
  *
- * @typedef {Object} PlanDef  Textos em locales/*.json → plans.categories.<cat>.plans.<id> (name, audience, features[])
+ * @typedef {Object} PlanDef  Textos em locales/*.json → plans.categories.<cat>.plans.<id> (name, audience)
  * @property {string} id
  * @property {boolean} highlight  true = placa em destaque ("Recomendado")
- * @property {boolean} inherits   true = mostra "Tudo do anterior +" antes dos itens
+ * @property {boolean} inherits   true = mostra "Tudo do <plano anterior>, mais:" antes dos itens
+ * @property {string[]} features  Ids dos itens, na ordem (chaves de PlansConfig.features)
+ *
+ * @typedef {Object} FeatureDef  Texto em locales/*.json → plans.features.<id> (title, detail opcional)
+ * @property {'site'|'web'|'shop'|'care'} theme  Assunto = cor da pecinha (--tile-<theme> em tokens.css)
+ * @property {string} [icon]   Arquivo em illustrations/icons/ (padrão: o id do item)
+ * @property {string} [group]  Itens do mesmo grupo se substituem: o do plano maior tira o do menor da linha de itens herdados
  *
  * @typedef {Object} PlanCategory
  * @property {string} id  "sites" | "systems". Rótulo em plans.categories.<id>.label
@@ -26,6 +32,7 @@
  *
  * @typedef {Object} PlansConfig
  * @property {PlanCategory[]} categories
+ * @property {Object<string, FeatureDef>} features  Itens dos planos, pelo id
  * @property {string[]} trust  Ids das garantias (plans.trust.<id>)
  * @property {boolean} disclaimer  Exibe plans.disclaimer ao lado do FAQ
  * @property {string[]} faq  Ids das perguntas (plans.faq.<id>.{q,a})
@@ -48,7 +55,7 @@
  * @property {LocaleDef[]} locales
  * @property {{name: string}} brand
  * @property {SectionDef[]} sections
- * @property {string[]} services  Ids dos serviços (locales → services.items.<id>.{name,description}); o id é também o nome da ilustração
+ * @property {string[]} services  Ids dos serviços (locales → services.items.<id>.{name,points}); o id é também o nome da ilustração
  * @property {{steps: string[]}} process  Até 4 etapas (locales → process.steps.<id>.{title,happens,receive})
  * @property {{whatsapp: string, whatsappDisplay?: string, email?: string, linkedin?: string, github?: string}} contact
  *   whatsapp só dígitos com DDI. Textos pré-preenchidos em locales → contact.whatsappText / emailSubject

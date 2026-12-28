@@ -1,4 +1,5 @@
 import { registry } from './registry.js';
+import { iconUrl } from '../illustrations/icons.js';
 
 /** Coleta todos os caminhos de chave de um objeto (ex.: "hero.title"). */
 function keyPaths(obj, prefix = '') {
@@ -36,9 +37,15 @@ export function validateContent({ site, projects, messages }) {
   if (pc.categories.every((c) => c.hidden)) warn('plansConfig: todas as categorias estão ocultas (hidden).');
   pc.categories.forEach((c) => {
     if (c.plans.length > 4) warn(`Categoria "${c.id}": só há ilustração para 4 planos.`);
-    c.plans.forEach((p) => regions.forEach((r) => {
-      if (typeof r[c.priceKey]?.[p.id] !== 'number') warn(`pricing ${r.id}: preço ausente para ${c.priceKey}.${p.id}.`);
-    }));
+    c.plans.forEach((p) => {
+      regions.forEach((r) => {
+        if (typeof r[c.priceKey]?.[p.id] !== 'number') warn(`pricing ${r.id}: preço ausente para ${c.priceKey}.${p.id}.`);
+      });
+      p.features.forEach((id) => !pc.features[id] && warn(`Plano "${c.id}.${p.id}": item "${id}" não existe em plansConfig.features.`));
+    });
+  });
+  Object.entries(pc.features).forEach(([id, f]) => {
+    if (!iconUrl(f.icon || id)) warn(`plansConfig.features.${id}: falta illustrations/icons/${f.icon || id}.webp.`);
   });
   if (!regions.some((r) => r.id === site.pricing.defaultRegion)) warn(`pricing.defaultRegion "${site.pricing.defaultRegion}" não existe.`);
   regions.forEach((r) => {
@@ -66,6 +73,7 @@ export function validateContent({ site, projects, messages }) {
     need('projects.status', projects.map((p) => p.status), m.projects?.status);
     need('services.items', site.services, m.services?.items);
     need('process.steps', site.process.steps, m.process?.steps);
+    need('plans.features', Object.keys(pc.features), m.plans?.features);
     need('plans.trust', pc.trust, m.plans?.trust);
     need('plans.faq', pc.faq, m.plans?.faq);
     need('plans.region.names', regions.map((r) => r.id), m.plans?.region?.names);

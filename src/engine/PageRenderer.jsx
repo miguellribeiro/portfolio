@@ -1,3 +1,6 @@
+import { useLayoutEffect } from 'react';
+import { watchEntrances } from './entrance.js';
+import { playSplash } from './splash.js';
 import { registry } from './registry.js';
 import { site } from './content.js';
 
@@ -8,6 +11,7 @@ const render = ({ id, type }) => {
 
 /** Renderiza as seções na ordem definida em site.json (o footer fica fora do <main>). */
 export default function PageRenderer() {
+  useLayoutEffect(() => playSplash(watchEntrances), []);
   const sections = site.sections.filter((s) => s.enabled);
   return (
     <>
