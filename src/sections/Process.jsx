@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n/context.js';
 import { site } from '../engine/content.js';
 import { STATIC_STORY } from '../engine/breakpoints.js';
+import { useMedia } from '../engine/useMedia.js';
 import ScrollHint from '../components/ScrollHint.jsx';
 import Construction, { MARKS } from '../illustrations/Construction.jsx';
 
@@ -11,12 +12,6 @@ const RECEIVE = 0.5; // a entrega aparece quando a obra da etapa já tomou forma
 const EASE_MS = 90; // suaviza os saltos da roda do mouse
 const READ_MS = 250; // leitura por palavra (240 por minuto)
 const SLACK_MS = 1500; // folga antes de concluir que a pessoa não está lendo, e sim parada
-
-const staticStory = window.matchMedia(STATIC_STORY);
-const subscribe = (cb) => {
-  staticStory.addEventListener('change', cb);
-  return () => staticStory.removeEventListener('change', cb);
-};
 
 /** Posição na história (0 a 4) → quadro da obra. */
 function frameAt(position) {
@@ -106,7 +101,7 @@ function PinnedStory({ renderStep }) {
 
 export default function Process({ id }) {
   const { t } = useI18n();
-  const isStatic = useSyncExternalStore(subscribe, () => staticStory.matches);
+  const isStatic = useMedia(STATIC_STORY);
 
   const renderStep = (s) => (
     <>

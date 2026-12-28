@@ -16,12 +16,11 @@
  * @property {string} id
  * @property {boolean} highlight  true = placa em destaque ("Recomendado")
  * @property {boolean} inherits   true = mostra "Tudo do <plano anterior>, mais:" antes dos itens
- * @property {string[]} features  Ids dos itens, na ordem (chaves de PlansConfig.features)
+ * @property {string[]} features  Ids dos itens (chaves de PlansConfig.features)
  *
  * @typedef {Object} FeatureDef  Texto em locales/*.json → plans.features.<id> (title, detail opcional)
- * @property {'site'|'web'|'shop'|'care'} theme  Assunto = cor da pecinha (--tile-<theme> em tokens.css)
+ * @property {'site'|'web'|'shop'|'care'} theme  Assunto = cor da pecinha (--tile-<theme> em tokens.css) e ordem na lista
  * @property {string} [icon]   Arquivo em illustrations/icons/ (padrão: o id do item)
- * @property {string} [group]  Itens do mesmo grupo se substituem: o do plano maior tira o do menor da linha de itens herdados
  *
  * @typedef {Object} PlanCategory
  * @property {string} id  "sites" | "systems". Rótulo em plans.categories.<id>.label

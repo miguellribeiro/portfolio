@@ -90,7 +90,7 @@ portfolio/
 │  │  ├─ site.json                # config compartilhada: seções, contatos, planos, preços, idiomas
 │  │  ├─ projects.json            # projetos (dados estruturais)
 │  │  └─ locales/{pt-BR,es,en}.json
-│  ├─ engine/                     # registry, PageRenderer, validação, tipos, channels (links), region (preços)
+│  ├─ engine/                     # registry, PageRenderer, validação, tipos, channels (links), region (preços), plans, abertura e entradas
 │  ├─ i18n/                       # provider + hook useI18n
 │  ├─ illustrations/              # camada de desenhos: Illustration, Construction, LogoDoors, geometria da logo e os WebP
 │  ├─ components/                 # Header, Wordmark, ListSelect/LanguageSelect/RegionSelect, Flag, Breakable
@@ -140,8 +140,8 @@ Todos os planos são **mensais, pré-pagos, sem taxa de adesão**. Estrutura em 
 | Chave | O que faz |
 |---|---|
 | `categories[]` | `{ id, priceKey, plans[], hidden?, notice? }`. `hidden: true` tira a categoria da página sem apagar planos e preços; com `notice: true`, um convite entra no lugar |
-| `categories[].plans[]` | `{ id, highlight, inherits, features[] }` — `highlight` = "Recomendado"; `inherits` = "Tudo do <plano anterior>, mais:"; `features` = ids dos itens, na ordem. Até 4 por categoria (um prédio para cada) |
-| `features` | itens dos planos, pelo id: `{ theme, icon?, group? }`. `theme` = assunto e cor da pecinha (`site`, `web`, `shop`, `care`); `icon` = arquivo em `illustrations/icons/` (padrão: o id); itens do mesmo `group` se substituem (até 5 páginas → múltiplas páginas) e o antigo sai da linha de herdados |
+| `categories[].plans[]` | `{ id, highlight, inherits, features[] }` — `highlight` = "Recomendado"; `inherits` = "Tudo do <plano anterior>, mais:"; `features` = ids dos itens (a lista ordena por assunto: `site`, `shop`, `care`, `web`). Até 4 por categoria (um prédio para cada) |
+| `features` | itens dos planos, pelo id: `{ theme, icon? }`. `theme` = assunto e cor da pecinha (`site`, `web`, `shop`, `care`); `icon` = arquivo em `illustrations/icons/` (padrão: o id) |
 | `trust` | ids das garantias → `plans.trust.<id>` |
 | `disclaimer` | `true` exibe `plans.disclaimer` ao lado do FAQ |
 | `faq` | ids das perguntas → `plans.faq.<id>.{q,a}` |
@@ -149,7 +149,8 @@ Todos os planos são **mensais, pré-pagos, sem taxa de adesão**. Estrutura em 
 Textos: `plans.categories.<cat>.{label, plans.<id>.{name, audience}, notice}` e `plans.features.<id>.{title, detail?}`.
 **Item novo:** id em `features` e no plano (`site.json`), `title` nos 3 idiomas e, se nenhum ícone servir, um novo (6.3).
 Os itens de `systems` (categoria oculta) reaproveitam os ícones existentes: desenhe os próprios antes de reativá-la.
-A lista abre sozinha no computador e no plano recomendado; no celular, os outros mostram só os ícones até o toque.
+No computador a lista fica sempre aberta e as quatro colunas dividem as mesmas linhas (subgrid): nome, preço, itens e botão começam juntos.
+No celular ela recolhe, menos no plano recomendado, e mostra só os ícones até o toque.
 O botão abre o WhatsApp com `contact.planMessage` (`{category}`, `{plan}`, `{price}` = preço regional formatado).
 
 ### 5.3.1 Preços por região (`site.json → pricing`)
@@ -228,8 +229,12 @@ Fonte única de paleta, véus (degradês atrás dos desenhos), escalas de texto,
 
 O verde das árvores existe só dentro das ilustrações. Todo texto tem contraste de pelo menos 4,5:1.
 
-**Cortes de tela:** 900px (composição de celular e tablet em pé) e 1280px. Variáveis CSS não funcionam em media query,
+**Cortes de tela:** 900px (composição de celular e tablet em pé), 1100px (planos em duas colunas) e 1280px. Variáveis CSS não funcionam em media query,
 então o 900 se repete em `tokens.css`, `styles.css`, `src/engine/breakpoints.js` e no preload do hero em `index.html`.
+
+**Cabeçalho (`components/Header.jsx`, `engine/useReading.js`):** translúcido, com a seção atual sublinhada no menu. Nos planos, quando os preços saem por cima
+da tela, o menu vira nome e valor de cada um; no celular, fica só o m da logo, o plano que está sendo lido e o botão dele.
+A logo se centra pelo corpo das letras: a perna do p não conta (`.wordmark`).
 
 **Diferenciais (`sections/Services.jsx`):** um prédio, com Front-end e Back-end como cômodos e Segurança como fundação. Cada bloco tem a sua cor e a sua
 grade em `styles.css` (`.service--<id>`), com um arranjo próprio até 600px. Serviço novo precisa de uma regra ali e de `name` e `points` nos três locales.

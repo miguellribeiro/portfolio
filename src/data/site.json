@@ -192,8 +192,7 @@
     ],
     "features": {
       "pagina": {
-        "theme": "site",
-        "group": "paginas"
+        "theme": "site"
       },
       "secoes": {
         "theme": "site"
@@ -206,12 +205,10 @@
       },
       "resposta48": {
         "theme": "care",
-        "icon": "resposta",
-        "group": "resposta"
+        "icon": "resposta"
       },
       "paginas": {
-        "theme": "site",
-        "group": "paginas"
+        "theme": "site"
       },
       "carrinho": {
         "theme": "shop"
@@ -221,15 +218,13 @@
       },
       "resposta24": {
         "theme": "care",
-        "icon": "resposta",
-        "group": "resposta"
+        "icon": "resposta"
       },
       "registro": {
         "theme": "web"
       },
       "multiplas": {
-        "theme": "site",
-        "group": "paginas"
+        "theme": "site"
       },
       "prioridade": {
         "theme": "care"
@@ -242,8 +237,7 @@
       },
       "resposta12": {
         "theme": "care",
-        "icon": "resposta",
-        "group": "resposta"
+        "icon": "resposta"
       },
       "painel": {
         "theme": "shop"
